@@ -75,10 +75,6 @@ def test_accepts_json_content_type_with_parameters(node):
     assert node.sent[0].payload['a'] == 1
 
 
-# deep enough to overflow the recursion of the JSON parser
-_DEEP = b'{"a":' + b'[' * 100000 + b']' * 100000 + b'}'
-
-
 @pytest.mark.parametrize(
     'body, headers',
     [
@@ -94,7 +90,6 @@ _DEEP = b'{"a":' + b'[' * 100000 + b']' * 100000 + b'}'
             b'{"a": 1}',
             {'Content-Type': 'application/json', 'Content-Length': '-1'},
         ),
-        (_DEEP, _json_headers(_DEEP)),
     ],
     ids=[
         'other media type',
@@ -103,7 +98,6 @@ _DEEP = b'{"a":' + b'[' * 100000 + b']' * 100000 + b'}'
         'missing length',
         'non-numeric length',
         'negative length',
-        'deeply nested body',
     ],
 )
 def test_rejects_bad_request_without_queuing(node, body, headers):
@@ -112,6 +106,15 @@ def test_rejects_bad_request_without_queuing(node, body, headers):
     assert _post(node, b'{"ok": 1}', _json_headers(b'{"ok": 1}')) == 202
     assert _wait_for(lambda: len(node.sent) == 1)
     assert node.sent[0].payload == {'ok': 1}
+
+
+def test_deeply_nested_body_does_not_break_the_server(node):
+    # python < 3.14 overflows its recursion limit here, 3.14 parses it
+    deep = b'{"a":' + b'[' * 100000 + b']' * 100000 + b'}'
+
+    assert _post(node, deep, _json_headers(deep)) in (202, 400)
+    assert _post(node, b'{"ok": 1}', _json_headers(b'{"ok": 1}')) == 202
+    assert _wait_for(lambda: node.sent and node.sent[-1].payload == {'ok': 1})
 
 
 def test_rejects_too_large_body_without_reading_it(node):

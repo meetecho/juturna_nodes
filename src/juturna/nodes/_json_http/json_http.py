@@ -188,7 +188,8 @@ class JsonHTTP(Node[ObjectPayload, ObjectPayload]):
 
                 try:
                     json_content = json.loads(body.decode('utf-8'))
-                # a deeply nested body overflows the parser's recursion
+                # before python 3.14, a deeply nested body overflows the
+                # parser's recursion
                 except (ValueError, RecursionError):
                     self.send_error(HTTPStatus.BAD_REQUEST, 'Malformed JSON')
 
