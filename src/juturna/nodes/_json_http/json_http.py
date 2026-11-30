@@ -29,6 +29,17 @@ from juturna.payloads import ObjectPayload
 from juturna.transport import WorkerHandle
 
 
+# seconds a client may stay silent on its socket before it is dropped; the
+# server is single-threaded, so a stalled client blocks every other request
+# shortcut: per-recv timeout only, a client trickling bytes still holds the
+# server; move to a worker per connection if JsonHTTP is exposed beyond
+# localhost
+REQUEST_TIMEOUT = 5
+
+# largest accepted body, in bytes: the body is read into memory at once
+MAX_BODY_SIZE = 1024 * 1024
+
+
 class JsonHTTP(Node[ObjectPayload, ObjectPayload]):
     """HTTP JSON source node."""
 
@@ -137,6 +148,8 @@ class JsonHTTP(Node[ObjectPayload, ObjectPayload]):
         node = self
 
         class _Handler(BaseHTTPRequestHandler):
+            timeout = REQUEST_TIMEOUT
+
             def do_POST(self) -> None:
                 node.logger.info('POST received')
 
@@ -145,7 +158,7 @@ class JsonHTTP(Node[ObjectPayload, ObjectPayload]):
 
                     return
 
-                if self.headers.get('Content-Type') != 'application/json':
+                if self.headers.get_content_type() != 'application/json':
                     self.send_error(
                         HTTPStatus.BAD_REQUEST,
                         'Content-Type must be application/json',
@@ -153,10 +166,21 @@ class JsonHTTP(Node[ObjectPayload, ObjectPayload]):
 
                     return
 
-                content_length = int(self.headers.get('Content-Length', 0))
+                try:
+                    content_length = int(self.headers.get('Content-Length', 0))
+                except ValueError:
+                    content_length = -1
 
                 if content_length <= 0:
-                    self.send_error(HTTPStatus.BAD_REQUEST, 'Empty body')
+                    self.send_error(
+                        HTTPStatus.BAD_REQUEST,
+                        'Content-Length must be a positive integer',
+                    )
+
+                    return
+
+                if content_length > MAX_BODY_SIZE:
+                    self.send_error(HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
 
                     return
 
@@ -164,8 +188,16 @@ class JsonHTTP(Node[ObjectPayload, ObjectPayload]):
 
                 try:
                     json_content = json.loads(body.decode('utf-8'))
-                except ValueError:
+                # a deeply nested body overflows the parser's recursion
+                except (ValueError, RecursionError):
                     self.send_error(HTTPStatus.BAD_REQUEST, 'Malformed JSON')
+
+                    return
+
+                if not isinstance(json_content, dict):
+                    self.send_error(
+                        HTTPStatus.BAD_REQUEST, 'JSON body must be an object'
+                    )
 
                     return
 
