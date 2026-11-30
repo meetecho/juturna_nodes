@@ -29,7 +29,6 @@ class NotifierUDP(Node[ObjectPayload, None]):
         max_sequence: int,
         max_chunks: int,
         encoding: str,
-        encode_b64: bool,
         **kwargs,
     ):
         """
@@ -44,11 +43,10 @@ class NotifierUDP(Node[ObjectPayload, None]):
         max_sequence : int
             Maximum sequence number before reset.
         max_chunks : int
-            Maximum fragment number before reset.
+            Maximum number of fragments per message; larger messages are
+            rejected.
         encoding : str
             Data encoding.
-        encode_b64 : bool
-            Whether to encode data to base64.
         kwargs : dict
             Superclass arguments.
 
@@ -60,7 +58,6 @@ class NotifierUDP(Node[ObjectPayload, None]):
         self._max_sequence = max_sequence
         self._max_chunks = max_chunks
         self._encoding = encoding
-        self._encode_b64 = encode_b64
 
         self._socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self._meta_overhead = len(
@@ -68,13 +65,18 @@ class NotifierUDP(Node[ObjectPayload, None]):
                 {
                     'seq': self._max_sequence,
                     'frag': self._max_chunks - 1,
-                    'tot': self._max_chunks - 1,
+                    'tot': self._max_chunks,
                     'data': '',
                 }
             )
         )
 
         self._data_size = self._payload_size - self._meta_overhead
+
+        if self._data_size <= 0:
+            raise ValueError(
+                f'payload_size must be larger than {self._meta_overhead}'
+            )
 
     def set_on_config(self, prop: str, value: typing.Any):
         """Change node configuration"""
@@ -92,33 +94,36 @@ class NotifierUDP(Node[ObjectPayload, None]):
 
     def _prepare_chunks(self, message: Message, version: int) -> list[bytes]:
         chunks = list()
-        json_bytes = message.to_json().encode(self._encoding)
+        data = base64.b64encode(
+            message.to_json().encode(self._encoding)
+        ).decode('ascii')
 
-        if self._encode_b64:
-            json_bytes = base64.b64encode(json_bytes).decode('ascii')
+        total_chunks = -(-len(data) // self._data_size)
 
-        total_chunks = (
-            len(json_bytes) + self._payload_size - 1
-        ) // self._data_size
+        if total_chunks > self._max_chunks:
+            raise ValueError(
+                f'message needs {total_chunks} fragments, '
+                f'max_chunks is {self._max_chunks}'
+            )
 
         for i in range(total_chunks):
-            start_idx = i * self._data_size
-            end_idx = min(start_idx + self._data_size, len(json_bytes))
-            payload_chunk = json_bytes[start_idx:end_idx]
+            start = i * self._data_size
+            payload_chunk = data[start : start + self._data_size]
 
             chunk_obj = {
                 'seq': version % self._max_sequence,
-                'frag': i % self._max_chunks,
+                'frag': i,
                 'tot': total_chunks,
                 'data': payload_chunk,
             }
 
-            chunk_bytes = json.dumps(chunk_obj).encode(self._encoding)
+            # the frame holds base64 and digits only: ASCII whatever encoding
+            chunk_bytes = json.dumps(chunk_obj).encode('ascii')
 
             if len(chunk_bytes) > self._payload_size:
                 raise ValueError(
                     f'chunk size {len(chunk_bytes)} '
-                    'exceeds buffer size {self._payload_size}'
+                    f'exceeds buffer size {self._payload_size}'
                 )
 
             chunks.append(chunk_bytes)
