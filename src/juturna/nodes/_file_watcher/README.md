@@ -6,6 +6,8 @@
 
 ## Node name: file_watcher
 
+## Extra: `file-watcher` (`pip install "juturna-nodes[file-watcher]"`)
+
 ## Pattern
 
 Only paths matching `pattern`, a glob, produce a message. The supported

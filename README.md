@@ -14,16 +14,16 @@ that install into the `juturna.nodes` namespace.
 ## Installation
 
 `juturna-nodes` requires Python 3.12 or newer, and installs the Juturna core
-library as a dependency.
+library as a dependency. The base package installs none of the node
+dependencies: every node has its own optional extra, named after the node
+folder with dashes (`audio-rtp` for `AudioRtp`, `detector-yolox` for
+`DetectorYolox`), so a node is always installed the same way:
 
 ```bash
-pip install juturna-nodes
+pip install "juturna-nodes[audio-rtp]"
 ```
 
-Nodes with heavy dependencies (media libraries, machine learning models)
-are available through optional extras, so that you only install what you need.
-Each of these nodes has its own extra, named after the node folder with
-dashes (`audio-rtp` for `AudioRtp`, `detector-yolox` for `DetectorYolox`).
+The extra of a node that needs nothing beyond the core installs no package.
 The [Available nodes](#available-nodes) tables list the extra of each node,
 and `pyproject.toml` lists the packages each extra installs.
 
@@ -31,9 +31,9 @@ Three groups install several extras at once:
 
 | Group   | Extras                                                                 |
 | ------- | ---------------------------------------------------------------------- |
-| `audio` | `audio-file`, `audio-rtp`, `mic-source`, `speaker-sink`, `transcriber-sherpa`, `synthesizer-sherpa`, `transcriber-whisper`, `vad-silero` |
-| `video` | `video-rtp`, `video-capture`, `detector-yolo`, `detector-yolox`        |
-| `all`   | `audio`, `video` and `warp`                                            |
+| `audio` | `audio-file`, `audio-rtp`, `mic-source`, `speaker-sink`, `transcriber-sherpa`, `synthesizer-sherpa`, `transcriber-whisper`, `transcriber-kroko`, `vad-silero`, `audio-writer` |
+| `video` | `video-rtp`, `video-capture`, `detector-yolo`, `detector-yolox`, `detection-events` |
+| `all`   | `audio`, `video`, `warp` and the extras of every other node            |
 
 The `detector-yolo` extra (and so the `video` and `all` groups) installs
 `ultralytics`, which is distributed under the AGPL-3.0 license.
@@ -61,10 +61,10 @@ pip install -e ".[all]"
 | `AudioRtp`      | Consume an RTP audio stream                                 | `audio-rtp` |
 | `VideoRtp`      | Consume an RTP video stream                                 | `video-rtp` |
 | `VideoCapture`  | Read video from a file or a webcam                          | `video-capture` |
-| `FileWatcher`   | Watch a filesystem location, and emit filesystem events     |       |
-| `JsonHTTP`      | Receive JSON content from `POST` requests on an HTTP server |       |
-| `JsonWebsocket` | Expose a websocket server, and receive data from it         |       |
-| `BrowserInput`  | Receive messages from the web page hosting a pipeline       |       |
+| `FileWatcher`   | Watch a filesystem location, and emit filesystem events     | `file-watcher` |
+| `JsonHTTP`      | Receive JSON content from `POST` requests on an HTTP server | `json-http` |
+| `JsonWebsocket` | Expose a websocket server, and receive data from it         | `json-websocket` |
+| `BrowserInput`  | Receive messages from the web page hosting a pipeline       | `browser-input` |
 | `MicSource`     | Capture audio from a microphone, with push-to-talk          | `mic-source` |
 
 ### Processing
@@ -73,27 +73,27 @@ pip install -e ".[all]"
 | --------------------- | ---------------------------------------------------- | ---------- |
 | `VadSilero`           | Voice activity detection with the Silero VAD model   | `vad-silero` |
 | `TranscriberWhisper`  | Transcribe audio with Whisper models                 | `transcriber-whisper` |
-| `TranscriberKroko`    | Transcribe audio with a Kroko server (experimental)  |            |
+| `TranscriberKroko`    | Transcribe audio with a Kroko server (experimental)  | `transcriber-kroko` |
 | `TranscriberSherpa`   | Transcribe audio with sherpa-onnx streaming models   | `transcriber-sherpa` |
-| `PrompterOllama`      | Ask a model served by Ollama                         |            |
+| `PrompterOllama`      | Ask a model served by Ollama                         | `prompter-ollama` |
 | `SynthesizerSherpa`   | Synthesize speech from text with sherpa-onnx         | `synthesizer-sherpa` |
 | `DetectorYolo`        | Detect and annotate objects in frames with YOLO      | `detector-yolo` |
 | `DetectorYolox`       | Detect objects in frames with YOLOX on ONNX Runtime  | `detector-yolox` |
-| `DetectionEvents`     | Turn the detections of frames into JSON events       |            |
-| `PassthroughIdentity` | Forward input messages after a delay (for testing)   |            |
+| `DetectionEvents`     | Turn the detections of frames into JSON events       | `detection-events` |
+| `PassthroughIdentity` | Forward input messages after a delay (for testing)   | `passthrough-identity` |
 | `Warp`                | Run a node remotely, over gRPC                       | `warp`     |
 
 ### Sinks
 
 | Node            | Description                                  | Extra |
 | --------------- | -------------------------------------------- | ----- |
-| `NotifierHTTP`  | Send messages to an HTTP endpoint            |       |
-| `NotifierMongo` | Store messages in a MongoDB collection       |       |
-| `NotifierUDP`   | Send messages to a UDP socket                |       |
-| `NotifierConsole` | Print messages on the terminal             |       |
-| `AudioWriter`   | Write audio messages to a WAV file           |       |
+| `NotifierHTTP`  | Send messages to an HTTP endpoint            | `notifier-http` |
+| `NotifierMongo` | Store messages in a MongoDB collection       | `notifier-mongo` |
+| `NotifierUDP`   | Send messages to a UDP socket                | `notifier-udp` |
+| `NotifierConsole` | Print messages on the terminal             | `notifier-console` |
+| `AudioWriter`   | Write audio messages to a WAV file           | `audio-writer` |
 | `SpeakerSink`   | Play audio messages on a speaker             | `speaker-sink` |
-| `BrowserOutput` | Send messages to the web page hosting it     |       |
+| `BrowserOutput` | Send messages to the web page hosting it     | `browser-output` |
 
 Every node folder in `src/juturna/nodes/` includes a `config.toml` file with
 the node arguments and their default values, and a `README.md` file with

@@ -27,10 +27,12 @@ jobs:
       - name: Install
         run: >
           pip install -e
-          ".[audio-file,audio-rtp,video-rtp,video-capture,detector-yolox,warp,test]"
+          ".[audio-file,audio-rtp,video-rtp,video-capture,detector-yolox,warp,test,file-watcher,json-websocket,notifier-http,notifier-mongo,prompter-ollama,transcriber-kroko]"
 
       - name: Check that no test will skip for a missing light extra
-        run: python -c "import av, grpc, google.protobuf, onnxruntime"
+        run: >
+          python -c "import av, grpc, google.protobuf, onnxruntime,
+          pymongo, requests, watchdog, websockets"
 
       - name: Run tests
         run: >

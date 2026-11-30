@@ -3,7 +3,7 @@
 ``DetectionEvents``
 ===================
 
-:bdg-primary:`processing`
+:bdg-primary:`processing` :bdg-secondary-line:`extra: detection-events`
 
 Turn the detections attached to frames into small JSON events, with at most
 one event per class every ``interval`` seconds.
@@ -11,11 +11,11 @@ one event per class every ``interval`` seconds.
 :Node type: ``DetectionEvents``
 :Input: ``ImagePayload`` with ``meta['detections']``
 :Output: ``ObjectPayload``
-:Extra: --
+:Extra: ``detection-events``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[detection-events]"
 
 The node README describes the input it reads, the events it emits, and the
 limits of the node.

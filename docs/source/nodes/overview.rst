@@ -39,19 +39,19 @@ Sources
       - GPL (bundled FFmpeg built with x264/x265); PyAV BSD-3-Clause
     * - :ref:`FileWatcher <node-file-watcher>`
       - Watch a filesystem location, and emit filesystem events
-      - --
+      - ``file-watcher``
       - Apache-2.0
     * - :ref:`JsonHTTP <node-json-http>`
       - Receive JSON content from ``POST`` requests on an HTTP server
-      - --
+      - ``json-http``
       - --
     * - :ref:`JsonWebsocket <node-json-websocket>`
       - Expose a websocket server, and receive data from it
-      - --
+      - ``json-websocket``
       - BSD-3-Clause
     * - :ref:`BrowserInput <node-browser-input>`
       - Receive messages from the web page hosting a browser pipeline
-      - --
+      - ``browser-input``
       - MPL-2.0 (Pyodide)
     * - :ref:`MicSource <node-mic-source>`
       - Capture audio from a microphone, with push-to-talk
@@ -79,7 +79,7 @@ Processing
       - MIT; PyAV with GPL FFmpeg; ONNX Runtime MIT
     * - :ref:`TranscriberKroko <node-transcriber-kroko>`
       - Transcribe audio with a Kroko server
-      - --
+      - ``transcriber-kroko``
       - Apache-2.0 server; websockets BSD-3-Clause; models CC-BY-SA (no license text)
     * - :ref:`TranscriberSherpa <node-transcriber-sherpa>`
       - Transcribe audio with sherpa-onnx streaming models
@@ -87,7 +87,7 @@ Processing
       - Apache-2.0
     * - :ref:`PrompterOllama <node-prompter-ollama>`
       - Ask a model served by Ollama
-      - --
+      - ``prompter-ollama``
       - MIT; requests Apache-2.0; model license varies (default Apache-2.0)
     * - :ref:`SynthesizerSherpa <node-synthesizer-sherpa>`
       - Synthesize speech from text with sherpa-onnx
@@ -103,11 +103,11 @@ Processing
       - Apache-2.0 (YOLOX, requests); ONNX Runtime MIT
     * - :ref:`DetectionEvents <node-detection-events>`
       - Turn the detections of frames into JSON events
-      - --
+      - ``detection-events``
       - --
     * - :ref:`PassthroughIdentity <node-passthrough-identity>`
       - Forward input messages after a delay (for testing)
-      - --
+      - ``passthrough-identity``
       - --
     * - :ref:`Warp <node-warp>`
       - Run a node remotely, over gRPC
@@ -127,23 +127,23 @@ Sinks
       - Third-party licenses
     * - :ref:`NotifierHTTP <node-notifier-http>`
       - Send messages to an HTTP endpoint
-      - --
+      - ``notifier-http``
       - Apache-2.0
     * - :ref:`NotifierMongo <node-notifier-mongo>`
       - Store messages in a MongoDB collection
-      - --
+      - ``notifier-mongo``
       - Apache-2.0
     * - :ref:`NotifierUDP <node-notifier-udp>`
       - Send messages to a UDP socket
-      - --
+      - ``notifier-udp``
       - --
     * - :ref:`NotifierConsole <node-notifier-console>`
       - Print messages on the terminal
-      - --
+      - ``notifier-console``
       - --
     * - :ref:`AudioWriter <node-audio-writer>`
       - Write audio messages to a WAV file
-      - --
+      - ``audio-writer``
       - --
     * - :ref:`SpeakerSink <node-speaker-sink>`
       - Play audio messages on a speaker
@@ -151,5 +151,5 @@ Sinks
       - MIT
     * - :ref:`BrowserOutput <node-browser-output>`
       - Send messages to the web page hosting a browser pipeline
-      - --
+      - ``browser-output``
       - MPL-2.0 (Pyodide)

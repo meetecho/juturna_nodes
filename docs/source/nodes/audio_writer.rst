@@ -3,18 +3,18 @@
 ``AudioWriter``
 ===============
 
-:bdg-primary:`sink`
+:bdg-primary:`sink` :bdg-secondary-line:`extra: audio-writer`
 
 Append the audio of every received message to one 16-bit mono WAV file in the node folder.
 
 :Node type: ``AudioWriter``
 :Input: ``AudioPayload``
 :Output: --
-:Extra: --
+:Extra: ``audio-writer``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[audio-writer]"
 
 The node README describes the input message, the file the node writes, and
 the license of the node.

@@ -18,6 +18,8 @@ configurable endpoint.
 
 ## Node name: json_http
 
+## Extra: `json-http` (`pip install "juturna-nodes[json-http]"`)
+
 ## License
 
 - **Code:** this node is part of juturna-nodes, MIT (its `LICENSE` file).

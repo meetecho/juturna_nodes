@@ -3,7 +3,7 @@
 ``NotifierConsole``
 ===================
 
-:bdg-primary:`sink`
+:bdg-primary:`sink` :bdg-secondary-line:`extra: notifier-console`
 
 Print every received message on the standard output, one line per message.
 A transcript is printed as text, any other ``ObjectPayload`` as compact JSON,
@@ -12,11 +12,11 @@ any other payload as its type name.
 :Node type: ``NotifierConsole``
 :Input: any payload
 :Output: --
-:Extra: --
+:Extra: ``notifier-console``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[notifier-console]"
 
 Configuration
 -------------

@@ -1,6 +1,8 @@
 mongo notifier
 ==============
 
+Extra: `notifier-mongo` (`pip install "juturna-nodes[notifier-mongo]"`)
+
 ## License
 
 - **Code:** this node is part of juturna-nodes, MIT (its `LICENSE` file).

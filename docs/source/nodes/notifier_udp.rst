@@ -3,18 +3,18 @@
 ``NotifierUDP``
 ===============
 
-:bdg-primary:`sink`
+:bdg-primary:`sink` :bdg-secondary-line:`extra: notifier-udp`
 
 Transmit message to a UDP socket.
 
 :Node type: ``NotifierUDP``
 :Input: ``ObjectPayload``
 :Output: --
-:Extra: --
+:Extra: ``notifier-udp``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[notifier-udp]"
 
 Configuration
 -------------

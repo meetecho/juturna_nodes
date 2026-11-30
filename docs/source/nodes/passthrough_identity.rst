@@ -3,18 +3,18 @@
 ``PassthroughIdentity``
 =======================
 
-:bdg-primary:`processing`
+:bdg-primary:`processing` :bdg-secondary-line:`extra: passthrough-identity`
 
 Test node: return input messages after a delay.
 
 :Node type: ``PassthroughIdentity``
 :Input: ``BasePayload``
 :Output: ``BasePayload``
-:Extra: --
+:Extra: ``passthrough-identity``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[passthrough-identity]"
 
 Configuration
 -------------

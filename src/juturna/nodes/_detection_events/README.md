@@ -7,7 +7,7 @@ one event per class every `interval` seconds.
 - **Node type:** `DetectionEvents`
 - **Input:** `ImagePayload` with `meta['detections']`
 - **Output:** `ObjectPayload`
-- **Extra:** none
+- **Extra:** `detection-events` (`pip install "juturna-nodes[detection-events]"`)
 
 ## How it works
 

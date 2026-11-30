@@ -6,8 +6,12 @@ import time
 import pytest
 
 from juturna.components import Message
-from juturna.nodes import PrompterOllama
 from juturna.payloads import ObjectPayload
+
+
+pytest.importorskip('requests')
+
+from juturna.nodes import PrompterOllama  # noqa: E402
 
 
 class _FakeOllama(http.server.BaseHTTPRequestHandler):

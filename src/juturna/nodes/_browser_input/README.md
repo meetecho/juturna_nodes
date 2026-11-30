@@ -9,6 +9,8 @@ Source node fed by the web page hosting a browser-only pipeline
 
 ## Node name: browser_input
 
+## Extra: `browser-input` (`pip install "juturna-nodes[browser-input]"`)
+
 ## How it works
 
 The node sets no source function. The page hands a message over to the
