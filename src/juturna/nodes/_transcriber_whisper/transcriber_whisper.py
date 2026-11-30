@@ -144,8 +144,6 @@ class TranscriberWhisper(Node[AudioPayload, ObjectPayload]):
                 'word': w.word,
                 'start': float(w.start),
                 'end': float(w.end),
-                'start_abs': float(w.start) + buffer[0].payload.start,
-                'end_abs': float(w.end) + buffer[0].payload.start,
                 'probability': float(w.probability),
             }
             for segment in transcript
@@ -171,13 +169,21 @@ class TranscriberWhisper(Node[AudioPayload, ObjectPayload]):
             start_abs = m.payload.start
             speech_offset_map = []
 
-            for segment in m.meta.get('speech_timestamps', []):
-                speech_start_abs = start_abs + segment['start_s']
-                speech_end_abs = start_abs + segment['end_s']
+            # without a VAD, the whole message audio is one speech segment;
+            # whisper reads the array as 16 kHz mono, so its word times do too
+            duration = m.payload.audio.size / 16000
+            segments = m.meta.get(
+                'speech_timestamps', [{'start_s': 0.0, 'end_s': duration}]
+            )
+
+            for segment in segments:
+                # the length, not end_abs - start_abs: large absolute times
+                # lose the precision the inclusive end check needs
+                length = segment['end_s'] - segment['start_s']
                 speech_offset_map.append(
-                    (speech_start_abs, speech_end_abs, accumulated_time)
+                    (start_abs + segment['start_s'], length, accumulated_time)
                 )
-                accumulated_time += segment['end_s'] - segment['start_s']
+                accumulated_time += length
 
             chunk_time_map.append((start_abs, speech_offset_map))
 
@@ -187,15 +193,16 @@ class TranscriberWhisper(Node[AudioPayload, ObjectPayload]):
             word_start_rescaled = None
             word_end_rescaled = None
 
-            for _, speech_map in chunk_time_map:
-                for sp_start_abs, sp_end_abs, offset in speech_map:
-                    start = word['start']
-                    end = word['end']
+            start = word['start']
+            # whisper can end the last word a little past the audio
+            end = min(word['end'], accumulated_time)
 
-                    if offset <= start < offset + (sp_end_abs - sp_start_abs):
+            for _, speech_map in chunk_time_map:
+                for sp_start_abs, length, offset in speech_map:
+                    if offset <= start < offset + length:
                         word_start_rescaled = sp_start_abs + (start - offset)
 
-                    if offset <= end < offset + (sp_end_abs - sp_start_abs):
+                    if offset <= end <= offset + length:
                         word_end_rescaled = sp_start_abs + (end - offset)
 
                     if (
