@@ -199,6 +199,13 @@ class VideoRtp(Node[BytesPayload, ImagePayload]):
     @property
     def sdp_descriptor(self) -> pathlib.Path:
         """Fetch the SDP descriptor file"""
+        # packetization-mode is an H.264 parameter; other codecs get no fmtp
+        fmtp = (
+            f'a=fmtp:{self._payload_type} packetization-mode=1\n'
+            if self._codec.lower() == 'h264'
+            else ''
+        )
+
         return self._sdp_file_path or self.prepare_template(
             self._SDP_TEMPLATE_NAME,
             '_session_in.sdp',
@@ -208,5 +215,6 @@ class VideoRtp(Node[BytesPayload, ImagePayload]):
                 '_remote_codec': self._codec,
                 '_remote_payload_type': self._payload_type,
                 '_encoding_clock_chan': self._encoding_clock_chan,
+                '_remote_fmtp': fmtp,
             },
         )

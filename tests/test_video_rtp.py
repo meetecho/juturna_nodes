@@ -105,3 +105,34 @@ def test_stop_without_traffic_is_quick(tmp_path):
     node.stop()
 
     assert time.monotonic() - started < 4
+
+
+def _sdp(tmp_path, codec):
+    node = VideoRtp(
+        rec_host='127.0.0.1',
+        rec_port=5000,
+        payload_type=96,
+        codec=codec,
+        encoding_clock_chan=90000,
+        node_name='rtp',
+        pipe_name='pipe',
+    )
+    node.pipe_path = str(tmp_path)
+    node.warmup()
+
+    return node.sdp_descriptor.read_text().splitlines()
+
+
+def test_vp8_sdp_has_no_h264_fmtp(tmp_path):
+    lines = _sdp(tmp_path, 'vp8')
+
+    assert 'a=rtpmap:96 vp8/90000' in lines
+    assert not any('packetization-mode' in line for line in lines)
+
+
+@pytest.mark.parametrize('codec', ['H264', 'h264'])
+def test_h264_sdp_has_packetization_mode(tmp_path, codec):
+    lines = _sdp(tmp_path, codec)
+
+    assert f'a=rtpmap:96 {codec}/90000' in lines
+    assert lines[-1] == 'a=fmtp:96 packetization-mode=1'

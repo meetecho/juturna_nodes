@@ -68,8 +68,8 @@ The node has no input: it reads the RTP stream.
 
 - The end of a stream is not propagated downstream: the node only stops
   transmitting.
-- The SDP always carries `a=fmtp:<payload_type> packetization-mode=1`, an
-  H.264 parameter, whatever the codec.
+- The SDP carries `a=fmtp:<payload_type> packetization-mode=1` only when
+  `codec` is H.264 (`H264`, any case); other codecs get no `fmtp` line.
 
 ## License
 
