@@ -148,9 +148,6 @@ class VideoRtp(Node[BytesPayload, ImagePayload]):
                 if self._stop_event.is_set():
                     break
 
-                if packet.dts is None:
-                    continue
-
                 try:
                     yield from packet.decode()
                 except Exception as e:

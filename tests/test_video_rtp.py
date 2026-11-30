@@ -54,13 +54,15 @@ def _wait_until_bound(port):
     raise TimeoutError(f'VideoRtp did not bind port {port}')
 
 
-def _send(port, frames):
+def _send(port, frames, encoder='libvpx'):
     # one keyframe at the start, as a sender does when the stream begins
     with av.open(f'rtp://127.0.0.1:{port}', 'w', format='rtp') as out:
-        stream = out.add_stream('libvpx', rate=_FPS)
+        stream = out.add_stream(encoder, rate=_FPS)
         stream.width, stream.height, stream.pix_fmt = 64, 48, 'yuv420p'
         stream.time_base = fractions.Fraction(1, _FPS)
-        stream.codec_context.gop_size = 1000
+
+        if encoder == 'libvpx':
+            stream.codec_context.gop_size = 1000
 
         for i in range(frames):
             image = np.full((48, 64, 3), 10 * i % 256, dtype=np.uint8)
@@ -93,6 +95,24 @@ def test_every_frame_of_a_vp8_stream_is_transmitted(tmp_path):
         # 'nobuffer' dropped the packets read while probing, and with them the
         # only keyframe; frame threading held the last frames back
         assert _frames(node, expected=20) == 20
+    finally:
+        node.stop()
+
+
+def test_frames_of_a_default_libx264_stream_are_transmitted(tmp_path):
+    if 'libx264' not in av.codecs_available:
+        pytest.skip('PyAV has no libx264 encoder')
+
+    node, port = _start(tmp_path, 'H264')
+
+    try:
+        threading.Thread(target=_send, args=(port, 20, 'libx264')).start()
+
+        # with B-frames the demuxer gives the keyframe packet no dts: skipping
+        # it left the decoder without a keyframe, so no frame came out. The
+        # stream never ends, so the last packets stay in the demuxer and in
+        # the decoder's reorder delay
+        assert _frames(node, expected=15) >= 15
     finally:
         node.stop()
 
