@@ -27,10 +27,7 @@ _DRAIN_TIMEOUT = 4.0
 class NotifierHTTP(Node[ObjectPayload, None]):
     """Send data to a HTTP endpoint"""
 
-    _CNT_CB = {
-        'application/json': lambda m: m.to_dict(),
-        'text/plain': lambda m: m.to_json(),
-    }
+    _CONTENT_TYPES = ('application/json', 'text/plain')
 
     def __init__(
         self, endpoint: str, timeout: int, content_type: str, **kwargs
@@ -50,6 +47,12 @@ class NotifierHTTP(Node[ObjectPayload, None]):
 
         """
         super().__init__(**kwargs)
+
+        if content_type not in NotifierHTTP._CONTENT_TYPES:
+            raise ValueError(
+                f'unsupported content_type {content_type!r}, '
+                f'expected one of {NotifierHTTP._CONTENT_TYPES}'
+            )
 
         self._endpoint = endpoint
         self._timeout = timeout
@@ -123,9 +126,8 @@ class NotifierHTTP(Node[ObjectPayload, None]):
         )
 
         to_send.meta['pipe_id'] = self.pipe_id
-        to_send = NotifierHTTP._CNT_CB[self._content_type](to_send)
 
-        self._send_queue.put(to_send)
+        self._send_queue.put(to_send.to_json())
 
     def _sender_loop(self):
         """Drain the send queue and forward each entry to the endpoint"""
@@ -147,11 +149,16 @@ class NotifierHTTP(Node[ObjectPayload, None]):
             headers = {'Content-Type': self._content_type}
             response = requests.post(
                 self._endpoint,
-                json=message_cnt,
+                data=message_cnt.encode(),
                 headers=headers,
                 timeout=self._timeout,
             )
-
-            self.logger.info(f'message sent: {response.status_code}')
         except Exception as e:
-            self.logger.info(e)
+            self.logger.warning(f'message not sent: {e}')
+
+            return
+
+        if response.ok:
+            self.logger.info(f'message sent: {response.status_code}')
+        else:
+            self.logger.warning(f'message not sent: {response.status_code}')
