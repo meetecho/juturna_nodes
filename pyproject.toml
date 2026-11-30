@@ -109,8 +109,3 @@ sources = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-
-# development only: resolve juturna from the local checkout until 3.0.0 is
-# published (uv ignores this when building the package)
-[tool.uv.sources]
-juturna = { path = "../juturna_private", editable = true }
