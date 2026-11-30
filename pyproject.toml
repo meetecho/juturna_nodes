@@ -35,7 +35,7 @@ dependencies = [
     "juturna>=3.0.0",
     "requests",
     "websockets",
-    "watchdog",
+    "watchdog>=6,<8",
     "pymongo>=4.16.0"
 ]
 

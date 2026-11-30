@@ -60,11 +60,13 @@ class FileWatcher(Node[ObjectPayload, ObjectPayload]):
         """
         super().__init__(**kwargs)
 
-        self._location = location
+        # watchdog drops subfolder events under a relative root
+        self._location = str(pathlib.Path(location).resolve())
         self._handler = _Handler(
             self.name,
             self._queue,
             self.logger,
+            pattern=pattern,
             ignore_directories=ignore_directories,
             ignore_updates=ignore_updates,
             ignore_deletions=ignore_deletions,
@@ -124,11 +126,14 @@ class _Handler(PatternMatchingEventHandler):
         creator: str,
         q: queue.Queue,
         logger,
+        pattern: str,
         ignore_directories: bool,
         ignore_updates: bool,
         ignore_deletions: bool,
     ):
-        super().__init__(ignore_directories=ignore_directories)
+        super().__init__(
+            patterns=[pattern], ignore_directories=ignore_directories
+        )
         self._creator = creator
         self._q = q
         self._logger = logger
@@ -159,8 +164,8 @@ class _Handler(PatternMatchingEventHandler):
             self._events += 1
 
     def _new_message(self, event: FileSystemEvent) -> Message[ObjectPayload]:
-        evt = event.__dict__
-        evt['src_path'] = pathlib.Path(evt['src_path']).resolve()
+        evt = dict(event.__dict__)
+        evt['src_path'] = str(pathlib.Path(evt['src_path']).resolve())
 
         return Message(
             creator=self._creator,

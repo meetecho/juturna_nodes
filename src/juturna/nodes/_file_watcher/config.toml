@@ -1,6 +1,6 @@
 [arguments]
 location = "./"
-pattern = "*"
+pattern = "**"
 recursive = false
 ignore_directories = true
 ignore_updates = true
