@@ -79,7 +79,6 @@ class VadSilero(Node[AudioPayload, AudioPayload]):
 
     def update(self, message: Message[AudioPayload], **kwargs):
         """Update the node"""
-        assert isinstance(self._data, deque)
         self.logger.info(f'receive: {message.version}')
 
         self._data.append(message)

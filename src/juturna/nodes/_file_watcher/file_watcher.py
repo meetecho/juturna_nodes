@@ -14,7 +14,6 @@ handlers write directly on the node inbound queue.
 
 import pathlib
 import queue
-import typing
 
 from watchdog.events import FileSystemEvent
 from watchdog.events import PatternMatchingEventHandler
@@ -75,18 +74,6 @@ class FileWatcher(Node[ObjectPayload, ObjectPayload]):
         self._recursive = recursive
         self._observer: Observer | None = None
 
-    def configure(self):
-        """Configure the node"""
-        ...
-
-    def warmup(self):
-        """Warmup the node"""
-        ...
-
-    def set_on_config(self, prop: str, value: typing.Any):
-        """Hot-swap node properties"""
-        ...
-
     def start(self):
         """Start the node"""
         # after custom start code, invoke base node start
@@ -108,10 +95,6 @@ class FileWatcher(Node[ObjectPayload, ObjectPayload]):
             self._observer.stop()
             self._observer.join()
             self._observer = None
-
-    def destroy(self):
-        """Destroy the node"""
-        ...
 
     def update(self, message: Message[ObjectPayload], **kwargs):
         """Receive data from upstream, transmit data downstream"""

@@ -10,7 +10,6 @@ https://github.com/SYSTRAN/faster-whisper
 """
 
 import gc
-import time
 import logging
 
 import numpy as np
@@ -81,7 +80,6 @@ class TranscriberWhisper(Node[AudioPayload, ObjectPayload]):
         self._word_timestamps = word_timestamps
         self._without_timestamps = without_timestamps
 
-        # self._data = collections.deque(maxlen=buffer_size)
         self.logger.info(f'init sources: {self.origins}')
 
         logging.getLogger('faster_whisper').setLevel(logging.ERROR)
@@ -241,21 +239,17 @@ class TranscriberWhisper(Node[AudioPayload, ObjectPayload]):
 
         if hasattr(self._model, 'model'):
             self.logger.info('purging model object...')
-            # self._model.model.unload_model(to_cpu=True)
             del self._model.model
-            time.sleep(1)
             gc.collect()
 
         if hasattr(self._model, 'feature_extractor'):
             self.logger.info('purging feature extractor...')
             del self._model.feature_extractor
-            time.sleep(1)
             gc.collect()
 
         if hasattr(self._model, 'hf_tokenizer'):
             self.logger.info('purging tokenizer...')
             del self._model.hf_tokenizer
-            time.sleep(1)
             gc.collect()
 
         del self._model

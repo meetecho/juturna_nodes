@@ -201,8 +201,6 @@ class AudioRtp(Node[AudioPayload, AudioPayload]):
             except av.error.EOFError:
                 pass
 
-        except OSError:
-            raise
         finally:
             if self._container:
                 self._container.close()
