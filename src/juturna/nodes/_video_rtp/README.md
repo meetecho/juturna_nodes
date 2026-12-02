@@ -31,8 +31,16 @@ retrying...` and the node tries again after 2 s. `stop()` returns within a few
 seconds, also when no sender has ever connected.
 
 The packets read while the stream is probed are kept, so a VP8 stream is
-transmitted whole, also after a pause. With an H.264 sender, the frames before
-the second keyframe can be lost every time the stream starts or resumes.
+transmitted whole, also after a pause. Packets without a decoding timestamp, such as the
+keyframe of an H.264 stream with B-frames, are decoded too. With B-frames the
+decoder holds the last frames back until the next ones arrive, so they are
+lost when the stream stops or pauses for more than 2 s; after such a pause an
+H.264 stream gives no frames until its next keyframe.
+
+The time to the first frame depends on the sender's keyframe interval. When the
+node joins a stream that is already running, every packet fails to decode
+until the next keyframe arrives. With libx264's default GOP of 250 frames, that
+can take about 8 s at 30 fps.
 
 ## Arguments
 
@@ -68,8 +76,8 @@ The node has no input: it reads the RTP stream.
 
 - The end of a stream is not propagated downstream: the node only stops
   transmitting.
-- The SDP always carries `a=fmtp:<payload_type> packetization-mode=1`, an
-  H.264 parameter, whatever the codec.
+- The SDP carries `a=fmtp:<payload_type> packetization-mode=1` only when
+  `codec` is H.264 (`H264`, any case); other codecs get no `fmtp` line.
 
 ## License
 
