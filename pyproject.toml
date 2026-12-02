@@ -1,6 +1,6 @@
 [project]
 name = "juturna-nodes"
-version = "0.1.1"
+version = "0.2.0"
 description = "Officially supported Juturna nodes"
 authors = [
     { name = "Antonio Bevilacqua", email = "abevilacqua@meetecho.com" },

@@ -1,5 +1,68 @@
 # Changelog
 
+## [0.2.0](https://github.com/meetecho/juturna_nodes/compare/juturna-nodes-v0.1.1...juturna-nodes-v0.2.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* give every node its own extra and drop the node dependencies from the base install
+* give each node with heavy dependencies its own extra, grouped in audio, video and all
+
+### Features
+
+* add the video nodes with video capture and yolox on onnx runtime ([225c08f](https://github.com/meetecho/juturna_nodes/commit/225c08f74592a4657a6b2667dab56ab3cac1cb3e))
+* add the voice assistant nodes with sherpa-onnx, ollama and sound ([6bee055](https://github.com/meetecho/juturna_nodes/commit/6bee05562a90a7f13662cdc26e5810c21f93968f))
+* give each node with heavy dependencies its own extra, grouped in audio, video and all ([2e11c29](https://github.com/meetecho/juturna_nodes/commit/2e11c292e18dcb6ed4282f650a2c55b6e7ea80b3))
+* give every node its own extra and drop the node dependencies from the base install ([47858bc](https://github.com/meetecho/juturna_nodes/commit/47858bc97b293f23d0a71d36f071a0dd3c7eca74))
+* **prompter_ollama:** stream the answer sentence by sentence ([35e3913](https://github.com/meetecho/juturna_nodes/commit/35e3913748e180bf5691c03481b8f835b0abb456))
+
+
+### Bug Fixes
+
+* **detector_yolo:** feed bgr to the model, add meta detections and default to cpu ([52dc94e](https://github.com/meetecho/juturna_nodes/commit/52dc94e539788b495e0437f3b8fa294e10c8433f))
+* **detector_yolo:** feed bgr to the model, add meta detections and default to cpu ([02e792b](https://github.com/meetecho/juturna_nodes/commit/02e792b0266cd9fa59bcc4f94b33309002af2118))
+* **detector_yolox:** keep a box only when its best class is a target ([2b59e94](https://github.com/meetecho/juturna_nodes/commit/2b59e94f9c8b0cd3ab6cae9d95b11bf87932a6d6))
+* **file_watcher:** filter events by pattern and send a json-safe payload ([2e6dd22](https://github.com/meetecho/juturna_nodes/commit/2e6dd225e4ba3398d6a481e8a24cbb479014f22e))
+* **file_watcher:** filter events by pattern and send a json-safe payload ([35bb557](https://github.com/meetecho/juturna_nodes/commit/35bb5578ba3f4ae4197fcfe646fe4c8637a7276a))
+* **json_http:** accept json with parameters, answer 400 or 413 to bad requests, time out silent clients ([e43297e](https://github.com/meetecho/juturna_nodes/commit/e43297ec112f781a136b661f9e2ffad241f47231))
+* **json_http:** accept json with parameters, answer 400 or 413 to bad requests, time out silent clients ([6fb69df](https://github.com/meetecho/juturna_nodes/commit/6fb69df78d4259446ec2a9d639990cd86c244566))
+* **mic_source:** fail the warmup with push-to-talk on Windows ([a4bb360](https://github.com/meetecho/juturna_nodes/commit/a4bb360030b489666700be57da1c082f0d765ea6))
+* **models:** abort a download as soon as it exceeds the expected size ([64b9751](https://github.com/meetecho/juturna_nodes/commit/64b9751cf8a98e20f01ed16a63888bf1be517387))
+* Mongo credentials in the log, remote TranscriberWhisper, node restart ([eb0c8fe](https://github.com/meetecho/juturna_nodes/commit/eb0c8fe2772a1f137f4b1267da6fc01732f03f01))
+* **nodes:** make the source and sender nodes restartable ([f013d67](https://github.com/meetecho/juturna_nodes/commit/f013d673123ae0627b72edd8180fca4dabbc7e89))
+* **notifier_http:** serialise each message once and warn on failed deliveries ([e9b5acf](https://github.com/meetecho/juturna_nodes/commit/e9b5acf7f38881cbdd6d57aae7c264b52b20a01a))
+* **notifier_http:** serialise each message once and warn on failed deliveries ([c1a5e38](https://github.com/meetecho/juturna_nodes/commit/c1a5e38cac21d394a635efc0f9dd8c939c6d6773))
+* **notifier_mongo:** stop logging the MongoDB URI ([00a2fa0](https://github.com/meetecho/juturna_nodes/commit/00a2fa0bca886c2f749adfbd386cbd49b38b82a2))
+* **notifier_udp:** always encode in base64 and send exactly the fragments a message needs ([f29557b](https://github.com/meetecho/juturna_nodes/commit/f29557b3e31921ad7458a08e2f4a6b38ffb0eee0))
+* **notifier_udp:** always encode in base64 and send exactly the fragments a message needs ([3ff8430](https://github.com/meetecho/juturna_nodes/commit/3ff8430d58c1c01cd770a8a902b6c13fb7a8a3ad))
+* **speaker_sink:** silence the speaker at once on stop, dropping the queued audio ([8e6e48b](https://github.com/meetecho/juturna_nodes/commit/8e6e48b1c10f2d56c513b27a1e65f21dac7c6958))
+* **transcriber_whisper:** keep the buffers in the node state ([d2e26d3](https://github.com/meetecho/juturna_nodes/commit/d2e26d3fe6bb1bb4a82d9420f5351fd1febf8f98))
+* **transcriber_whisper:** keep the words of audio without speech timestamps ([efccd72](https://github.com/meetecho/juturna_nodes/commit/efccd72475114a0fadd7f09ebaf088977a59570e))
+* **transcriber_whisper:** keep the words of audio without speech timestamps ([be3e544](https://github.com/meetecho/juturna_nodes/commit/be3e544927250613d225314f48498d6eab96f9da))
+* **video_capture:** keep a late frame on stop and take the pause from the first stop ([e3afed8](https://github.com/meetecho/juturna_nodes/commit/e3afed86d29727cd09d0f53fb00411f2e96875fd))
+* **video_capture:** resume file playback in real time after a restart, without losing a frame ([beab42e](https://github.com/meetecho/juturna_nodes/commit/beab42e3715bab5e0ba878c01ffa1c38186cf61c))
+* **video_rtp:** decode packets without a dts, so default libx264 streams give frames ([ab45f9c](https://github.com/meetecho/juturna_nodes/commit/ab45f9c9352749aacc06b7759201f1622dd88645))
+* **video_rtp:** keep the probed packets, decode by slices and time out the open ([fe5e917](https://github.com/meetecho/juturna_nodes/commit/fe5e91711f3b78227288a2526049dd7b452ef4c7))
+* **video_rtp:** keep the probed packets, decode by slices and time out the open ([3f2b73d](https://github.com/meetecho/juturna_nodes/commit/3f2b73d60c4ad07fdbe7978276c030b349449835))
+* **video_rtp:** match the sdp fmtp to the codec and decode h264 packets without a dts ([391130c](https://github.com/meetecho/juturna_nodes/commit/391130cdcb610fd45ac6baf4c19bc58603da9070))
+* **video_rtp:** write the h264 fmtp line in the sdp only for h264 ([511c1af](https://github.com/meetecho/juturna_nodes/commit/511c1af4fe8531e2feb29065d213da699fd01f0d))
+
+
+### Documentation
+
+* describe video_rtp and detector_yolo, and the cost of the whisper buffer ([eead6d9](https://github.com/meetecho/juturna_nodes/commit/eead6d95b59c4c8fb58641d6203a020c380fd37c))
+* fix the license, cache and README references in the node docs ([cb94fd3](https://github.com/meetecho/juturna_nodes/commit/cb94fd3bc11b4a66dd0fa8e6f5d253ef770d5f3e))
+* **nodes:** drop the measurements from the node docs ([7c5fd5f](https://github.com/meetecho/juturna_nodes/commit/7c5fd5f68c713c279cd7f94ab2f95ce8b8176c8a))
+* **prompter_ollama:** say when an interrupted answer stops ([c31a05e](https://github.com/meetecho/juturna_nodes/commit/c31a05e5cf93e6c6cf1833b0d01787953fe78062))
+* state the licenses of every node and fix the overview and contribute pages ([76e4665](https://github.com/meetecho/juturna_nodes/commit/76e46656782470b1a2b9df508aab26df052305da))
+* **video_rtp:** describe the open timeout and the slice decoding ([d0a193d](https://github.com/meetecho/juturna_nodes/commit/d0a193dedf79d0c0f6fb14f1de85f0e448196bc0))
+* **video_rtp:** drop the VP8 test note ([7c0078a](https://github.com/meetecho/juturna_nodes/commit/7c0078a7b01ca7803d31184c47be0fd23043a3a1))
+
+
+### Code Refactoring
+
+* **prompter_ollama:** stop the answer with a node event, not the core's private one ([43f39f8](https://github.com/meetecho/juturna_nodes/commit/43f39f83f8c12af571304d033264b86c5234a43e))
+
 ## 0.1.1 (2026-11-17)
 
 
