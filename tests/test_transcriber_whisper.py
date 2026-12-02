@@ -76,3 +76,90 @@ def test_buffers_messages_of_any_creator_without_origins(monkeypatch):
 
     assert 'not_an_origin' not in state
     assert sent[-1].payload['transcript'] == []
+
+
+def _audio_message(start, seconds, speech_timestamps=None, rate=16000):
+    message = Message[AudioPayload](
+        creator='vad',
+        payload=AudioPayload(
+            audio=np.zeros(int(seconds * rate), dtype=np.float32),
+            sampling_rate=rate,
+            channels=1,
+            start=start,
+        ),
+    )
+
+    if speech_timestamps is not None:
+        message.meta['speech_timestamps'] = speech_timestamps
+
+    return message
+
+
+def _word(word, start, end):
+    return {'word': word, 'start': start, 'end': end, 'probability': 0.9}
+
+
+_rescale = transcriber_whisper.TranscriberWhisper._rescale_trx_words
+
+
+def test_maps_words_through_vad_speech_timestamps():
+    # VadSilero: each message holds only its speech segments, clipped
+    buffer = [
+        _audio_message(
+            10.0,
+            1.5,
+            [
+                {'start_s': 0.5, 'end_s': 1.0},
+                {'start_s': 2.0, 'end_s': 3.0},
+            ],
+        ),
+        _audio_message(20.0, 0.5, [{'start_s': 1.0, 'end_s': 1.5}]),
+    ]
+    words = [
+        _word(' a', 0.1, 0.4),
+        _word(' b', 0.6, 1.2),
+        _word(' c', 1.6, 1.8),
+    ]
+
+    assert _rescale(words, buffer) == [
+        _word(' a', 10.6, 10.9),
+        _word(' b', 12.1, 12.7),
+        _word(' c', 21.1, 21.3),
+    ]
+
+
+def test_maps_words_of_each_phrase_to_its_own_start():
+    # private VADs: whole phrases, not contiguous, no speech_timestamps
+    buffer = [_audio_message(10.0, 2.0), _audio_message(30.0, 1.0)]
+    words = [_word(' one', 0.5, 1.0), _word(' two', 2.25, 2.5)]
+
+    assert _rescale(words, buffer) == [
+        _word(' one', 10.5, 11.0),
+        _word(' two', 30.25, 30.5),
+    ]
+
+
+def test_keeps_a_word_ending_at_or_past_the_end_of_the_audio():
+    # an hour into the stream, where absolute times lose float precision;
+    # whisper rounds times to 10 ms, so the last word can end past the audio
+    buffer = [_audio_message(3600.123, 2.0, [{'start_s': 0.0, 'end_s': 1.37}])]
+
+    words = _rescale(
+        [_word(' last', 1.0, 1.37), _word(' past', 1.0, 1.38)], buffer
+    )
+
+    assert [w['end'] for w in words] == pytest.approx([3601.493, 3601.493])
+
+
+def test_keeps_the_words_of_audio_without_rate_and_channels():
+    # AudioPayload defaults sampling_rate and channels to -1
+    message = Message[AudioPayload](
+        creator='vad',
+        payload=AudioPayload(
+            audio=np.zeros(16000, dtype=np.float32), start=3.0
+        ),
+    )
+
+    assert _rescale([_word(' hi', 0.5, 0.75)], [message]) == [
+        _word(' hi', 3.5, 3.75)
+    ]

@@ -13,12 +13,14 @@ Transcribe audio with Whisper models, through
 
 The node keeps the last `buffer_size` audio messages of each upstream node,
 and transcribes the whole buffer every time a new message arrives. It is meant
-to follow a `VadSilero` node:
+to follow a VAD node, such as `VadSilero`, but also works on plain audio:
 
 - a message with `meta['silence']` set empties the buffer, and produces an
   empty transcript;
-- the `meta['speech_timestamps']` of the buffered messages are used to map
-  word timestamps back to the original audio timeline.
+- word times are mapped back to the stream timeline through each buffered
+  message's `payload.start` and its `meta['speech_timestamps']` (as set by
+  `VadSilero`); a message without `speech_timestamps` counts as one speech
+  segment covering all its audio.
 
 Each message triggers one transcription of the whole buffer: the audio of the
 last `buffer_size` messages from that upstream node, concatenated. Every chunk
@@ -31,17 +33,16 @@ audio in 30 s windows (its default `chunk_length`): a buffer shorter than 30 s
 costs one encoder window per call, and a longer one costs more. If the node
 falls behind its input, lower `buffer_size` or send shorter chunks.
 
-The output payload has a `transcript` key, with a list of words:
+The output payload has a `transcript` key, with a list of words. `start` and
+`end` are absolute times on the stream timeline, in seconds:
 
 ```json
 {
   "transcript": [
     {
       "word": " hello",
-      "start": 0.0,
-      "end": 0.42,
-      "start_abs": 12.0,
-      "end_abs": 12.42,
+      "start": 12.0,
+      "end": 12.42,
       "probability": 0.98
     }
   ]
