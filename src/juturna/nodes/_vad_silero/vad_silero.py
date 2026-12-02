@@ -80,7 +80,7 @@ class VadSilero(Node[AudioPayload, AudioPayload]):
     def update(self, message: Message[AudioPayload], **kwargs):
         """Update the node"""
         assert isinstance(self._data, deque)
-        self.logger.info(f'receive: {message.version}')
+        self.logger.debug(f'receive: {message.version}')
 
         self._data.append(message)
 
@@ -113,14 +113,14 @@ class VadSilero(Node[AudioPayload, AudioPayload]):
             to_send.meta['silence'] = True
 
             self.transmit(to_send)
-            self.logger.info(f'transmit: {to_send.version}')
+            self.logger.debug(f'transmit: {to_send.version}')
 
             return
 
         to_send.meta['speech_timestamps'] = speech_timestamps
 
         self.transmit(to_send)
-        self.logger.info(f'transmit: {to_send.version}')
+        self.logger.debug(f'transmit: {to_send.version}')
 
     def destroy(self):
         """Destroy the node"""

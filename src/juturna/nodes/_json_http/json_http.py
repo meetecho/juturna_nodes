@@ -134,7 +134,7 @@ class JsonHTTP(Node[ObjectPayload, ObjectPayload]):
 
     def update(self, message: Message[ObjectPayload], **kwargs) -> None:
         """Receive an update message"""
-        self.logger.info(f'HTTP server received a message: {message}')
+        self.logger.debug('HTTP server received a message: %s', message)
 
         state = kwargs.get('state')
         _sent = state.get('sent', 0)
@@ -151,7 +151,7 @@ class JsonHTTP(Node[ObjectPayload, ObjectPayload]):
             timeout = REQUEST_TIMEOUT
 
             def do_POST(self) -> None:
-                node.logger.info('POST received')
+                node.logger.debug('POST received')
 
                 if self.path.strip('/') != node._endpoint:
                     self.send_error(HTTPStatus.NOT_FOUND)

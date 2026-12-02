@@ -89,7 +89,7 @@ class TranscriberWhisper(Node[AudioPayload, ObjectPayload]):
 
     def update(self, message: Message[AudioPayload], **kwargs):
         """Receive data from upstream, transmit data downstream"""
-        self.logger.info(f'received {message.version}')
+        self.logger.debug(f'received {message.version}')
 
         origin = message.creator
         # in the state, not on the node: a remote node serves several clients,
@@ -107,18 +107,18 @@ class TranscriberWhisper(Node[AudioPayload, ObjectPayload]):
         to_send.meta['origin'] = origin
 
         if message.meta.get('silence', False):
-            self.logger.info('silence detected, sending silence...')
+            self.logger.debug('silence detected, sending silence...')
             to_send.payload['transcript'] = list()
             to_send.timer(self.name, -1)
 
             self.transmit(to_send)
             state.pop(origin, None)
 
-            self.logger.info(f'sent {to_send.version}')
+            self.logger.debug(f'sent {to_send.version}')
 
             return
 
-        self.logger.info('transcribing audio content')
+        self.logger.debug('transcribing audio content')
         buffer = [*state.get(origin, list()), message][-self._buffer_size :]
         state[origin] = buffer
 
@@ -155,7 +155,7 @@ class TranscriberWhisper(Node[AudioPayload, ObjectPayload]):
         to_send.payload['transcript'] = rescaled
 
         self.transmit(to_send)
-        self.logger.info(f'transmit: {to_send.version}')
+        self.logger.debug(f'transmit: {to_send.version}')
 
     @staticmethod
     def _rescale_trx_words(words, buffer):

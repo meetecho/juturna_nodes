@@ -34,7 +34,7 @@ class PassthroughIdentity(Node[BasePayload, BasePayload]):
 
     def update(self, message: Message[BasePayload], **kwargs):
         """Receive a message from downstream, transmit a message upstream"""
-        self.logger.info(
+        self.logger.debug(
             f'message {message.version} received from: {message.creator}'
         )
 
