@@ -77,7 +77,7 @@ class JsonWebsocket(Node[BytesPayload, ObjectPayload]):
             self._thread = None
 
     def update(self, message: Message[BytesPayload], **kwargs):  # noqa: D102
-        self.logger.info(f'ws server message received: {message.payload.cnt}')
+        self.logger.debug('ws server message received: %s', message.payload.cnt)
 
         try:
             json_content = json.loads(message.payload.cnt.decode())
@@ -96,7 +96,7 @@ class JsonWebsocket(Node[BytesPayload, ObjectPayload]):
         for k, v in json_content.items():
             to_send.payload[k] = v
 
-        self.logger.info('ws source transmitting...')
+        self.logger.debug('ws source transmitting...')
         self.transmit(to_send)
 
         state['sent'] = _sent + 1

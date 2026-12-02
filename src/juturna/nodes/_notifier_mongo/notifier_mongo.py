@@ -70,7 +70,7 @@ class NotifierMongo(Node[ObjectPayload, None]):
         with pymongo.timeout(self._timeout):
             _ = self._cl.insert_one(message)
 
-            self.logger.info('message sent')
+            self.logger.debug('message sent')
 
     def destroy(self):
         """Close the connection with mongo"""

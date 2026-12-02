@@ -159,6 +159,6 @@ class NotifierHTTP(Node[ObjectPayload, None]):
             return
 
         if response.ok:
-            self.logger.info(f'message sent: {response.status_code}')
+            self.logger.debug(f'message sent: {response.status_code}')
         else:
             self.logger.warning(f'message not sent: {response.status_code}')
