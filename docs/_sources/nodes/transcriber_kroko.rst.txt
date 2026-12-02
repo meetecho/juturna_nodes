@@ -3,7 +3,7 @@
 ``TranscriberKroko``
 ====================
 
-:bdg-primary:`processing`
+:bdg-primary:`processing` :bdg-secondary-line:`extra: transcriber-kroko`
 
 Transcribe audio packets with a kroko-onnx server, reached over a websocket.
 
@@ -15,11 +15,11 @@ Transcribe audio packets with a kroko-onnx server, reached over a websocket.
 :Node type: ``TranscriberKroko``
 :Input: ``AudioPayload``
 :Output: ``ObjectPayload``
-:Extra: --
+:Extra: ``transcriber-kroko``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[transcriber-kroko]"
 
 Configuration
 -------------

@@ -288,7 +288,7 @@
         <article role="main" id="furo-main-content">
           <section id="detectionevents">
 <span id="node-detection-events"></span><h1><code class="docutils literal notranslate"><span class="pre">DetectionEvents</span></code><a class="headerlink" href="#detectionevents" title="Link to this heading">¶</a></h1>
-<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">processing</span></p>
+<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">processing</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">extra: detection-events</span></p>
 <p>Turn the detections attached to frames into small JSON events, with at most
 one event per class every <code class="docutils literal notranslate"><span class="pre">interval</span></code> seconds.</p>
 <dl class="field-list simple">
@@ -302,10 +302,10 @@ one event per class every <code class="docutils literal notranslate"><span class
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">ObjectPayload</span></code></p>
 </dd>
 <dt class="field-even">Extra<span class="colon">:</span></dt>
-<dd class="field-even"><p>–</p>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">detection-events</span></code></p>
 </dd>
 </dl>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>juturna-nodes
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"juturna-nodes[detection-events]"</span>
 </pre></div>
 </div>
 <p>The node README describes the input it reads, the events it emits, and the

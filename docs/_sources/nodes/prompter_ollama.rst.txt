@@ -3,18 +3,18 @@
 ``PrompterOllama``
 ==================
 
-:bdg-primary:`processing`
+:bdg-primary:`processing` :bdg-secondary-line:`extra: prompter-ollama`
 
 Send the text of each message to a model served by Ollama, and transmit the answer sentence by sentence while the model writes it. Needs a running Ollama server.
 
 :Node type: ``PrompterOllama``
 :Input: ``ObjectPayload``
 :Output: ``ObjectPayload``
-:Extra: --
+:Extra: ``prompter-ollama``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[prompter-ollama]"
 
 The node README describes the model to download, the input and output
 messages, and the limits of the node.

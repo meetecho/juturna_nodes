@@ -302,11 +302,14 @@ manually:</p>
 <span class="gp gp-VirtualEnv">(.venv)</span> <span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>./juturna_nodes
 </pre></div>
 </div>
+<p>These commands install the node code but none of the node dependencies: add
+the extra of each node you use, as described below.</p>
 <section id="extras">
 <h2>Extras<a class="headerlink" href="#extras" title="Link to this heading">¶</a></h2>
-<p>The base installation includes all the nodes with lightweight dependencies.
-Each node that needs heavy dependencies (media libraries, machine learning
-models) has its own optional extra, named after the node folder with dashes:</p>
+<p>The base installation includes the node code and the Juturna core, but none of
+the node dependencies. Every node has its own optional extra, named after the
+node folder with dashes, so a node is always installed the same way. The extra
+of a node that needs nothing beyond the core installs no package:</p>
 <div class="table-wrapper docutils container">
 <table class="docutils align-default">
 <thead>
@@ -341,11 +344,11 @@ models) has its own optional extra, named after the node folder with dashes:</p>
 <td><p><a class="reference internal" href="../nodes/speaker_sink.html#node-speaker-sink"><span class="std std-ref">SpeakerSink</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transcriber-sherpa</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span></code>, <code class="docutils literal notranslate"><span class="pre">requests</span></code></p></td>
 <td><p><a class="reference internal" href="../nodes/transcriber_sherpa.html#node-transcriber-sherpa"><span class="std std-ref">TranscriberSherpa</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">synthesizer-sherpa</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span></code>, <code class="docutils literal notranslate"><span class="pre">requests</span></code></p></td>
 <td><p><a class="reference internal" href="../nodes/synthesizer_sherpa.html#node-synthesizer-sherpa"><span class="std std-ref">SynthesizerSherpa</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transcriber-whisper</span></code></p></td>
@@ -361,12 +364,68 @@ models) has its own optional extra, named after the node folder with dashes:</p>
 <td><p><a class="reference internal" href="../nodes/detector_yolo.html#node-detector-yolo"><span class="std std-ref">DetectorYolo</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">detector-yolox</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">onnxruntime</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">onnxruntime</span></code>, <code class="docutils literal notranslate"><span class="pre">requests</span></code></p></td>
 <td><p><a class="reference internal" href="../nodes/detector_yolox.html#node-detector-yolox"><span class="std std-ref">DetectorYolox</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">warp</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">juturna[warp]</span></code></p></td>
 <td><p><a class="reference internal" href="../nodes/warp.html#node-warp"><span class="std std-ref">Warp</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">file-watcher</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">watchdog</span></code></p></td>
+<td><p><a class="reference internal" href="../nodes/file_watcher.html#node-file-watcher"><span class="std std-ref">FileWatcher</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">json-http</span></code></p></td>
+<td><p>–</p></td>
+<td><p><a class="reference internal" href="../nodes/json_http.html#node-json-http"><span class="std std-ref">JsonHTTP</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">json-websocket</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">websockets</span></code></p></td>
+<td><p><a class="reference internal" href="../nodes/json_websocket.html#node-json-websocket"><span class="std std-ref">JsonWebsocket</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">browser-input</span></code></p></td>
+<td><p>–</p></td>
+<td><p><a class="reference internal" href="../nodes/browser_input.html#node-browser-input"><span class="std std-ref">BrowserInput</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transcriber-kroko</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">websockets</span></code></p></td>
+<td><p><a class="reference internal" href="../nodes/transcriber_kroko.html#node-transcriber-kroko"><span class="std std-ref">TranscriberKroko</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompter-ollama</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">requests</span></code></p></td>
+<td><p><a class="reference internal" href="../nodes/prompter_ollama.html#node-prompter-ollama"><span class="std std-ref">PrompterOllama</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">detection-events</span></code></p></td>
+<td><p>–</p></td>
+<td><p><a class="reference internal" href="../nodes/detection_events.html#node-detection-events"><span class="std std-ref">DetectionEvents</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">passthrough-identity</span></code></p></td>
+<td><p>–</p></td>
+<td><p><a class="reference internal" href="../nodes/passthrough_identity.html#node-passthrough-identity"><span class="std std-ref">PassthroughIdentity</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifier-http</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">requests</span></code></p></td>
+<td><p><a class="reference internal" href="../nodes/notifier_http.html#node-notifier-http"><span class="std std-ref">NotifierHTTP</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifier-mongo</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pymongo</span></code></p></td>
+<td><p><a class="reference internal" href="../nodes/notifier_mongo.html#node-notifier-mongo"><span class="std std-ref">NotifierMongo</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifier-udp</span></code></p></td>
+<td><p>–</p></td>
+<td><p><a class="reference internal" href="../nodes/notifier_udp.html#node-notifier-udp"><span class="std std-ref">NotifierUDP</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifier-console</span></code></p></td>
+<td><p>–</p></td>
+<td><p><a class="reference internal" href="../nodes/notifier_console.html#node-notifier-console"><span class="std std-ref">NotifierConsole</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">audio-writer</span></code></p></td>
+<td><p>–</p></td>
+<td><p><a class="reference internal" href="../nodes/audio_writer.html#node-audio-writer"><span class="std std-ref">AudioWriter</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">browser-output</span></code></p></td>
+<td><p>–</p></td>
+<td><p><a class="reference internal" href="../nodes/browser_output.html#node-browser-output"><span class="std std-ref">BrowserOutput</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -374,11 +433,11 @@ models) has its own optional extra, named after the node folder with dashes:</p>
 <p>Three groups install several extras at once:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">audio</span></code>: <code class="docutils literal notranslate"><span class="pre">audio-file</span></code>, <code class="docutils literal notranslate"><span class="pre">audio-rtp</span></code>, <code class="docutils literal notranslate"><span class="pre">mic-source</span></code>, <code class="docutils literal notranslate"><span class="pre">speaker-sink</span></code>,
-<code class="docutils literal notranslate"><span class="pre">transcriber-sherpa</span></code>, <code class="docutils literal notranslate"><span class="pre">synthesizer-sherpa</span></code>, <code class="docutils literal notranslate"><span class="pre">transcriber-whisper</span></code> and
-<code class="docutils literal notranslate"><span class="pre">vad-silero</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">video</span></code>: <code class="docutils literal notranslate"><span class="pre">video-rtp</span></code>, <code class="docutils literal notranslate"><span class="pre">video-capture</span></code>, <code class="docutils literal notranslate"><span class="pre">detector-yolo</span></code> and
-<code class="docutils literal notranslate"><span class="pre">detector-yolox</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">all</span></code>: <code class="docutils literal notranslate"><span class="pre">audio</span></code>, <code class="docutils literal notranslate"><span class="pre">video</span></code> and <code class="docutils literal notranslate"><span class="pre">warp</span></code></p></li>
+<code class="docutils literal notranslate"><span class="pre">transcriber-sherpa</span></code>, <code class="docutils literal notranslate"><span class="pre">synthesizer-sherpa</span></code>, <code class="docutils literal notranslate"><span class="pre">transcriber-whisper</span></code>,
+<code class="docutils literal notranslate"><span class="pre">transcriber-kroko</span></code>, <code class="docutils literal notranslate"><span class="pre">vad-silero</span></code> and <code class="docutils literal notranslate"><span class="pre">audio-writer</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">video</span></code>: <code class="docutils literal notranslate"><span class="pre">video-rtp</span></code>, <code class="docutils literal notranslate"><span class="pre">video-capture</span></code>, <code class="docutils literal notranslate"><span class="pre">detector-yolo</span></code>,
+<code class="docutils literal notranslate"><span class="pre">detector-yolox</span></code> and <code class="docutils literal notranslate"><span class="pre">detection-events</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">all</span></code>: <code class="docutils literal notranslate"><span class="pre">audio</span></code>, <code class="docutils literal notranslate"><span class="pre">video</span></code>, <code class="docutils literal notranslate"><span class="pre">warp</span></code> and the extras of every other node</p></li>
 </ul>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp gp-VirtualEnv">(.venv)</span> <span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"juturna-nodes[audio-rtp,transcriber-whisper]"</span>
 <span class="gp gp-VirtualEnv">(.venv)</span> <span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"juturna-nodes[all]"</span>

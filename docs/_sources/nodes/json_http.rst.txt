@@ -3,7 +3,7 @@
 ``JsonHTTP``
 ============
 
-:bdg-primary:`source`
+:bdg-primary:`source` :bdg-secondary-line:`extra: json-http`
 
 HTTP JSON source node.  Accepts POST /<endpoint> with JSON body. This is a
 sourceless node, in the sense that the source function itself only spawns the
@@ -13,11 +13,11 @@ writes on the node queue whenever a message is received.
 :Node type: ``JsonHTTP``
 :Input: --
 :Output: ``ObjectPayload``
-:Extra: --
+:Extra: ``json-http``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[json-http]"
 
 Configuration
 -------------

@@ -288,7 +288,7 @@
         <article role="main" id="furo-main-content">
           <section id="browseroutput">
 <span id="node-browser-output"></span><h1><code class="docutils literal notranslate"><span class="pre">BrowserOutput</span></code><a class="headerlink" href="#browseroutput" title="Link to this heading">¶</a></h1>
-<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">sink</span></p>
+<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">sink</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">extra: browser-output</span></p>
 <p>Hand the messages of the pipeline over to the web page hosting it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Node type<span class="colon">:</span></dt>
@@ -301,10 +301,10 @@
 <dd class="field-odd"><p>–</p>
 </dd>
 <dt class="field-even">Extra<span class="colon">:</span></dt>
-<dd class="field-even"><p>–</p>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">browser-output</span></code></p>
 </dd>
 </dl>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>juturna-nodes
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"juturna-nodes[browser-output]"</span>
 </pre></div>
 </div>
 <p>The node runs only in a Pyodide Worker, with the browser transport of juturna.

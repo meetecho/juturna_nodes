@@ -3,7 +3,7 @@
 ``FileWatcher``
 ===============
 
-:bdg-primary:`source`
+:bdg-primary:`source` :bdg-secondary-line:`extra: file-watcher`
 
 Watch a location on the filesystem, and fire desired events.
 
@@ -14,11 +14,11 @@ handlers write directly on the node inbound queue.
 :Node type: ``FileWatcher``
 :Input: --
 :Output: ``ObjectPayload``
-:Extra: --
+:Extra: ``file-watcher``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[file-watcher]"
 
 Configuration
 -------------

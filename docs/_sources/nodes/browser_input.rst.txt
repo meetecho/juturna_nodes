@@ -3,18 +3,18 @@
 ``BrowserInput``
 ================
 
-:bdg-primary:`source`
+:bdg-primary:`source` :bdg-secondary-line:`extra: browser-input`
 
 Receive the messages that the web page hosting the pipeline hands over.
 
 :Node type: ``BrowserInput``
 :Input: --
 :Output: ``AudioPayload``, ``ImagePayload``, ``BytesPayload`` or ``ObjectPayload``
-:Extra: --
+:Extra: ``browser-input``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[browser-input]"
 
 The node runs only in a Pyodide Worker, with the browser transport of juturna.
 The host calls ``feed()`` with a message in the wire format of

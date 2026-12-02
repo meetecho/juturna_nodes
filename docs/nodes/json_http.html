@@ -288,7 +288,7 @@
         <article role="main" id="furo-main-content">
           <section id="jsonhttp">
 <span id="node-json-http"></span><h1><code class="docutils literal notranslate"><span class="pre">JsonHTTP</span></code><a class="headerlink" href="#jsonhttp" title="Link to this heading">¶</a></h1>
-<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">source</span></p>
+<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">source</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">extra: json-http</span></p>
 <p>HTTP JSON source node.  Accepts POST /&lt;endpoint&gt; with JSON body. This is a
 sourceless node, in the sense that the source function itself only spawns the
 server handler and listens forever for incoming requests, while the handler
@@ -304,10 +304,10 @@ writes on the node queue whenever a message is received.</p>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">ObjectPayload</span></code></p>
 </dd>
 <dt class="field-even">Extra<span class="colon">:</span></dt>
-<dd class="field-even"><p>–</p>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">json-http</span></code></p>
 </dd>
 </dl>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>juturna-nodes
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"juturna-nodes[json-http]"</span>
 </pre></div>
 </div>
 <section id="configuration">

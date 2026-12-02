@@ -288,7 +288,7 @@
         <article role="main" id="furo-main-content">
           <section id="browserinput">
 <span id="node-browser-input"></span><h1><code class="docutils literal notranslate"><span class="pre">BrowserInput</span></code><a class="headerlink" href="#browserinput" title="Link to this heading">¶</a></h1>
-<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">source</span></p>
+<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">source</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">extra: browser-input</span></p>
 <p>Receive the messages that the web page hosting the pipeline hands over.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Node type<span class="colon">:</span></dt>
@@ -301,10 +301,10 @@
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">AudioPayload</span></code>, <code class="docutils literal notranslate"><span class="pre">ImagePayload</span></code>, <code class="docutils literal notranslate"><span class="pre">BytesPayload</span></code> or <code class="docutils literal notranslate"><span class="pre">ObjectPayload</span></code></p>
 </dd>
 <dt class="field-even">Extra<span class="colon">:</span></dt>
-<dd class="field-even"><p>–</p>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">browser-input</span></code></p>
 </dd>
 </dl>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>juturna-nodes
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"juturna-nodes[browser-input]"</span>
 </pre></div>
 </div>
 <p>The node runs only in a Pyodide Worker, with the browser transport of juturna.

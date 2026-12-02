@@ -288,7 +288,7 @@
         <article role="main" id="furo-main-content">
           <section id="prompterollama">
 <span id="node-prompter-ollama"></span><h1><code class="docutils literal notranslate"><span class="pre">PrompterOllama</span></code><a class="headerlink" href="#prompterollama" title="Link to this heading">¶</a></h1>
-<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">processing</span></p>
+<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">processing</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">extra: prompter-ollama</span></p>
 <p>Send the text of each message to a model served by Ollama, and transmit the answer sentence by sentence while the model writes it. Needs a running Ollama server.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Node type<span class="colon">:</span></dt>
@@ -301,10 +301,10 @@
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">ObjectPayload</span></code></p>
 </dd>
 <dt class="field-even">Extra<span class="colon">:</span></dt>
-<dd class="field-even"><p>–</p>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">prompter-ollama</span></code></p>
 </dd>
 </dl>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>juturna-nodes
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"juturna-nodes[prompter-ollama]"</span>
 </pre></div>
 </div>
 <p>The node README describes the model to download, the input and output
