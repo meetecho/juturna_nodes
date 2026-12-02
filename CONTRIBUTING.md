@@ -189,6 +189,21 @@ pip install -e ".[all,dev_full]"
 python -c "from juturna.nodes import MyNode"
 ```
 
+The juturna core comes from PyPI. To test against a local checkout of the core
+instead, install it over the released one, and do not commit its path. With
+pip:
+
+```bash
+pip install -e ../juturna
+```
+
+With uv, pass it to each command: `uv sync` and a plain `uv run` would put the
+released core back.
+
+```bash
+uv run --with-editable ../juturna pytest tests/
+```
+
 Run the test suite, which also checks that every registered node has a valid
 `config.toml` matching its constructor, and a `README.md`:
 

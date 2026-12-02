@@ -270,9 +270,8 @@ All of these are optional to override.
 
 - **Python:** `requires-python >= 3.12`. Generic class syntax
   (`class Node[T_Input, T_Output]`) is used throughout.
-- **Local juturna:** until juturna 3.0.0 is published, `[tool.uv.sources]`
-  points `juturna` at the local checkout (`../juturna_private`, editable).
-  uv ignores this when building the package.
+- **juturna core:** resolved from PyPI (`juturna>=3.0.0`). To test against a
+  local checkout of the core, see CONTRIBUTING; never commit its path.
 - **Install:** `uv sync --all-extras`, or `pip install -e ".[all]"`.
 - **Style:** follow the core's ruff config.
   - 80-character lines and single quotes.

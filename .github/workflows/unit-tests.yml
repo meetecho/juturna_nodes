@@ -22,13 +22,6 @@ jobs:
           python-version: "${{ matrix.python-version }}"
           cache: pip
 
-      # until juturna 3.0.0 is on PyPI, the core is installed from its main
-      # branch: remove this step once it is published
-      - name: Install the juturna core
-        run: >
-          pip install
-          "juturna[warp] @ git+https://github.com/meetecho/juturna@main"
-
       # only the light extras: vad-silero and detector-yolo pull in torch,
       # so the tests of their nodes, and of transcriber-whisper, are skipped
       - name: Install

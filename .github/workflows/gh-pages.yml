@@ -19,11 +19,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      # until juturna 3.0.0 is on PyPI, the core is installed from its main
-      # branch: remove this step once it is published
-      - name: Install the juturna core
-        run: pip install "juturna @ git+https://github.com/meetecho/juturna@main"
-
       # heavy optional dependencies are mocked in docs/source/conf.py
       - name: Install dependencies
         run: pip install ".[doc]"
