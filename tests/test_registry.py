@@ -18,12 +18,17 @@ _OPTIONAL_MODULES = {
     'faster_whisper',
     'grpc',
     'onnxruntime',
+    'pymongo',
+    'requests',
     'silero_vad',
     'torch',
     'ultralytics',
+    'watchdog',
+    'websockets',
 }
 
 _NODE_NAMES = sorted(_AVAILABLE_PLUGINS)
+_PYPROJECT = pathlib.Path(__file__).parents[1] / 'pyproject.toml'
 
 
 def _node_folder(name: str) -> pathlib.Path:
@@ -47,6 +52,24 @@ def _node_class(name: str) -> type:
             pytest.skip(f'{name} needs the optional module {e.name}')
 
         raise
+
+
+def _extras() -> dict[str, list[str]]:
+    with open(_PYPROJECT, 'rb') as f:
+        return tomllib.load(f)['project']['optional-dependencies']
+
+
+def _expand(extra: str, extras: dict[str, list[str]]) -> set[str]:
+    found = {extra}
+
+    for requirement in extras[extra]:
+        if requirement.startswith('juturna-nodes['):
+            for name in requirement.removeprefix('juturna-nodes[')[:-1].split(
+                ','
+            ):
+                found |= _expand(name.strip(), extras)
+
+    return found
 
 
 def test_all_matches_the_registry():
@@ -117,3 +140,12 @@ def test_config_arguments_match_the_constructor(name):
     assert accepted <= declared, f'not in config.toml: {accepted - declared}'
     # unknown arguments would reach the superclass and fail the build
     assert declared <= accepted, f'not in __init__: {declared - accepted}'
+
+
+@pytest.mark.parametrize('name', _NODE_NAMES)
+def test_node_has_its_own_extra_in_all(name):
+    extra = _AVAILABLE_PLUGINS[name].rsplit('.', 1)[1].replace('_', '-')
+    extras = _extras()
+
+    assert extra in extras, f'no extra {extra} in pyproject.toml'
+    assert extra in _expand('all', extras), f'{extra} is not in all'

@@ -12,6 +12,8 @@ that are then converted into objects. The node produces messages containing
 
 ## Node name: json_websocket
 
+## Extra: `json-websocket` (`pip install "juturna-nodes[json-websocket]"`)
+
 ## License
 
 - **Code:** this node is part of juturna-nodes, MIT (its `LICENSE` file).

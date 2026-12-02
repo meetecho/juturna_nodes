@@ -21,12 +21,16 @@ manually:
     (.venv) $ git clone https://github.com/meetecho/juturna_nodes
     (.venv) $ pip install ./juturna_nodes
 
+These commands install the node code but none of the node dependencies: add
+the extra of each node you use, as described below.
+
 Extras
 ------
 
-The base installation includes all the nodes with lightweight dependencies.
-Each node that needs heavy dependencies (media libraries, machine learning
-models) has its own optional extra, named after the node folder with dashes:
+The base installation includes the node code and the Juturna core, but none of
+the node dependencies. Every node has its own optional extra, named after the
+node folder with dashes, so a node is always installed the same way. The extra
+of a node that needs nothing beyond the core installs no package:
 
 .. list-table::
     :header-rows: 1
@@ -53,10 +57,10 @@ models) has its own optional extra, named after the node folder with dashes:
       - ``sounddevice``
       - :ref:`SpeakerSink <node-speaker-sink>`
     * - ``transcriber-sherpa``
-      - ``sherpa-onnx``
+      - ``sherpa-onnx``, ``requests``
       - :ref:`TranscriberSherpa <node-transcriber-sherpa>`
     * - ``synthesizer-sherpa``
-      - ``sherpa-onnx``
+      - ``sherpa-onnx``, ``requests``
       - :ref:`SynthesizerSherpa <node-synthesizer-sherpa>`
     * - ``transcriber-whisper``
       - ``faster-whisper``
@@ -68,20 +72,62 @@ models) has its own optional extra, named after the node folder with dashes:
       - ``ultralytics``
       - :ref:`DetectorYolo <node-detector-yolo>`
     * - ``detector-yolox``
-      - ``onnxruntime``
+      - ``onnxruntime``, ``requests``
       - :ref:`DetectorYolox <node-detector-yolox>`
     * - ``warp``
       - ``juturna[warp]``
       - :ref:`Warp <node-warp>`
+    * - ``file-watcher``
+      - ``watchdog``
+      - :ref:`FileWatcher <node-file-watcher>`
+    * - ``json-http``
+      - --
+      - :ref:`JsonHTTP <node-json-http>`
+    * - ``json-websocket``
+      - ``websockets``
+      - :ref:`JsonWebsocket <node-json-websocket>`
+    * - ``browser-input``
+      - --
+      - :ref:`BrowserInput <node-browser-input>`
+    * - ``transcriber-kroko``
+      - ``websockets``
+      - :ref:`TranscriberKroko <node-transcriber-kroko>`
+    * - ``prompter-ollama``
+      - ``requests``
+      - :ref:`PrompterOllama <node-prompter-ollama>`
+    * - ``detection-events``
+      - --
+      - :ref:`DetectionEvents <node-detection-events>`
+    * - ``passthrough-identity``
+      - --
+      - :ref:`PassthroughIdentity <node-passthrough-identity>`
+    * - ``notifier-http``
+      - ``requests``
+      - :ref:`NotifierHTTP <node-notifier-http>`
+    * - ``notifier-mongo``
+      - ``pymongo``
+      - :ref:`NotifierMongo <node-notifier-mongo>`
+    * - ``notifier-udp``
+      - --
+      - :ref:`NotifierUDP <node-notifier-udp>`
+    * - ``notifier-console``
+      - --
+      - :ref:`NotifierConsole <node-notifier-console>`
+    * - ``audio-writer``
+      - --
+      - :ref:`AudioWriter <node-audio-writer>`
+    * - ``browser-output``
+      - --
+      - :ref:`BrowserOutput <node-browser-output>`
 
 Three groups install several extras at once:
 
 - ``audio``: ``audio-file``, ``audio-rtp``, ``mic-source``, ``speaker-sink``,
-  ``transcriber-sherpa``, ``synthesizer-sherpa``, ``transcriber-whisper`` and
-  ``vad-silero``
-- ``video``: ``video-rtp``, ``video-capture``, ``detector-yolo`` and
-  ``detector-yolox``
-- ``all``: ``audio``, ``video`` and ``warp``
+  ``transcriber-sherpa``, ``synthesizer-sherpa``, ``transcriber-whisper``,
+  ``transcriber-kroko``, ``vad-silero`` and ``audio-writer``
+- ``video``: ``video-rtp``, ``video-capture``, ``detector-yolo``,
+  ``detector-yolox`` and ``detection-events``
+- ``all``: ``audio``, ``video``, ``warp`` and the extras of every other node
 
 .. code-block:: console
 

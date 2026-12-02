@@ -32,11 +32,7 @@ classifiers = [
 ]
 
 dependencies = [
-    "juturna>=3.0.0",
-    "requests",
-    "websockets",
-    "watchdog>=6,<8",
-    "pymongo>=4.16.0"
+    "juturna>=3.0.0"
 ]
 
 [project.optional-dependencies]
@@ -46,21 +42,46 @@ video-rtp = ["av>=19.0.1"]
 video-capture = ["av>=19.0.1"]
 mic-source = ["sounddevice>=0.5.6"]
 speaker-sink = ["sounddevice>=0.5.6"]
-transcriber-sherpa = ["sherpa-onnx>=2.0.1"]
-synthesizer-sherpa = ["sherpa-onnx>=2.0.1"]
+transcriber-sherpa = ["sherpa-onnx>=2.0.1", "requests"]
+synthesizer-sherpa = ["sherpa-onnx>=2.0.1", "requests"]
 transcriber-whisper = ["faster-whisper"]
 vad-silero = ["silero-vad"]
 detector-yolo = ["ultralytics"]
-detector-yolox = ["onnxruntime>=1.32"]
+detector-yolox = ["onnxruntime>=1.32", "requests"]
 warp = ["juturna[warp]"]
+file-watcher = ["watchdog>=6,<8"]
+json-websocket = ["websockets"]
+transcriber-kroko = ["websockets"]
+notifier-http = ["requests"]
+prompter-ollama = ["requests"]
+notifier-mongo = ["pymongo>=4.16.0"]
+# no third-party dependency: every node has an extra, so it installs the same
+audio-writer = []
+browser-input = []
+browser-output = []
+detection-events = []
+json-http = []
+notifier-console = []
+notifier-udp = []
+passthrough-identity = []
 
 audio = [
     "juturna-nodes[audio-file,audio-rtp,mic-source,speaker-sink]",
     "juturna-nodes[transcriber-sherpa,synthesizer-sherpa]",
-    "juturna-nodes[transcriber-whisper,vad-silero]",
+    "juturna-nodes[transcriber-whisper,transcriber-kroko,vad-silero]",
+    "juturna-nodes[audio-writer]",
 ]
-video = ["juturna-nodes[video-rtp,video-capture,detector-yolo,detector-yolox]"]
-all = ["juturna-nodes[audio,video,warp]"]
+video = [
+    "juturna-nodes[video-rtp,video-capture,detector-yolo,detector-yolox]",
+    "juturna-nodes[detection-events]",
+]
+all = [
+    "juturna-nodes[audio,video,warp]",
+    "juturna-nodes[file-watcher,json-http,json-websocket,browser-input]",
+    "juturna-nodes[notifier-http,notifier-mongo,notifier-udp]",
+    "juturna-nodes[notifier-console,browser-output]",
+    "juturna-nodes[prompter-ollama,passthrough-identity]",
+]
 
 doc = [
     "sphinx<9.0,>6.0",

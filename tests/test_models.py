@@ -3,7 +3,10 @@ import logging
 
 import pytest
 
-from juturna.nodes import _models
+
+pytest.importorskip('requests')
+
+from juturna.nodes import _models  # noqa: E402
 
 
 _DATA = b'model bytes'

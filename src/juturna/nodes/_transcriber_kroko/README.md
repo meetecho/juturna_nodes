@@ -10,7 +10,7 @@ server, reached over a websocket.
 - **Node type:** `TranscriberKroko`
 - **Input:** `AudioPayload`
 - **Output:** `ObjectPayload`
-- **Extra:** none
+- **Extra:** `transcriber-kroko` (`pip install "juturna-nodes[transcriber-kroko]"`)
 
 ## Arguments
 

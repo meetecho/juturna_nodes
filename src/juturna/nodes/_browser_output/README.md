@@ -9,6 +9,8 @@ browser-only pipeline (Pyodide + `BrowserTransport`).
 
 ## Node name: browser_output
 
+## Extra: `browser-output` (`pip install "juturna-nodes[browser-output]"`)
+
 ## How it works
 
 `update()` encodes the message in the wire format of

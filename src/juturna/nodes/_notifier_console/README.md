@@ -8,7 +8,7 @@ text coming out of a transcriber.
 - **Node type:** `NotifierConsole`
 - **Input:** any payload
 - **Output:** none
-- **Extra:** none
+- **Extra:** `notifier-console` (`pip install "juturna-nodes[notifier-console]"`)
 
 ## Arguments
 

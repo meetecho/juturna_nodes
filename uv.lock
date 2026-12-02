@@ -1049,10 +1049,6 @@ version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "juturna" },
-    { name = "pymongo" },
-    { name = "requests" },
-    { name = "watchdog" },
-    { name = "websockets" },
 ]
 
 [package.optional-dependencies]
@@ -1061,17 +1057,23 @@ all = [
     { name = "faster-whisper" },
     { name = "juturna", extra = ["warp"] },
     { name = "onnxruntime" },
+    { name = "pymongo" },
+    { name = "requests" },
     { name = "sherpa-onnx" },
     { name = "silero-vad" },
     { name = "sounddevice" },
     { name = "ultralytics" },
+    { name = "watchdog" },
+    { name = "websockets" },
 ]
 audio = [
     { name = "av" },
     { name = "faster-whisper" },
+    { name = "requests" },
     { name = "sherpa-onnx" },
     { name = "silero-vad" },
     { name = "sounddevice" },
+    { name = "websockets" },
 ]
 audio-file = [
     { name = "av" },
@@ -1084,6 +1086,7 @@ detector-yolo = [
 ]
 detector-yolox = [
     { name = "onnxruntime" },
+    { name = "requests" },
 ]
 dev = [
     { name = "bandit" },
@@ -1116,23 +1119,43 @@ doc = [
     { name = "sphinxcontrib-apidoc" },
     { name = "sphinxcontrib-napoleon" },
 ]
+file-watcher = [
+    { name = "watchdog" },
+]
+json-websocket = [
+    { name = "websockets" },
+]
 lint = [
     { name = "ruff" },
 ]
 mic-source = [
     { name = "sounddevice" },
 ]
+notifier-http = [
+    { name = "requests" },
+]
+notifier-mongo = [
+    { name = "pymongo" },
+]
+prompter-ollama = [
+    { name = "requests" },
+]
 speaker-sink = [
     { name = "sounddevice" },
 ]
 synthesizer-sherpa = [
+    { name = "requests" },
     { name = "sherpa-onnx" },
 ]
 test = [
     { name = "pytest" },
     { name = "pytest-cov" },
 ]
+transcriber-kroko = [
+    { name = "websockets" },
+]
 transcriber-sherpa = [
+    { name = "requests" },
     { name = "sherpa-onnx" },
 ]
 transcriber-whisper = [
@@ -1144,6 +1167,7 @@ vad-silero = [
 video = [
     { name = "av" },
     { name = "onnxruntime" },
+    { name = "requests" },
     { name = "ultralytics" },
 ]
 video-capture = [
@@ -1170,16 +1194,26 @@ requires-dist = [
     { name = "juturna", extras = ["warp"], marker = "extra == 'warp'" },
     { name = "juturna-nodes", extras = ["audio", "video", "warp"], marker = "extra == 'all'" },
     { name = "juturna-nodes", extras = ["audio-file", "audio-rtp", "mic-source", "speaker-sink"], marker = "extra == 'audio'" },
+    { name = "juturna-nodes", extras = ["audio-writer"], marker = "extra == 'audio'" },
+    { name = "juturna-nodes", extras = ["detection-events"], marker = "extra == 'video'" },
     { name = "juturna-nodes", extras = ["doc", "dev", "lint", "test"], marker = "extra == 'dev-full'" },
+    { name = "juturna-nodes", extras = ["file-watcher", "json-http", "json-websocket", "browser-input"], marker = "extra == 'all'" },
+    { name = "juturna-nodes", extras = ["notifier-console", "browser-output"], marker = "extra == 'all'" },
+    { name = "juturna-nodes", extras = ["notifier-http", "notifier-mongo", "notifier-udp"], marker = "extra == 'all'" },
+    { name = "juturna-nodes", extras = ["prompter-ollama", "passthrough-identity"], marker = "extra == 'all'" },
     { name = "juturna-nodes", extras = ["transcriber-sherpa", "synthesizer-sherpa"], marker = "extra == 'audio'" },
-    { name = "juturna-nodes", extras = ["transcriber-whisper", "vad-silero"], marker = "extra == 'audio'" },
+    { name = "juturna-nodes", extras = ["transcriber-whisper", "transcriber-kroko", "vad-silero"], marker = "extra == 'audio'" },
     { name = "juturna-nodes", extras = ["video-rtp", "video-capture", "detector-yolo", "detector-yolox"], marker = "extra == 'video'" },
     { name = "onnxruntime", marker = "extra == 'detector-yolox'", specifier = ">=1.32" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = "==4.6.2" },
-    { name = "pymongo", specifier = ">=4.16.0" },
+    { name = "pymongo", marker = "extra == 'notifier-mongo'", specifier = ">=4.16.0" },
     { name = "pytest", marker = "extra == 'test'", specifier = "==9.1.1" },
     { name = "pytest-cov", marker = "extra == 'test'" },
-    { name = "requests" },
+    { name = "requests", marker = "extra == 'detector-yolox'" },
+    { name = "requests", marker = "extra == 'notifier-http'" },
+    { name = "requests", marker = "extra == 'prompter-ollama'" },
+    { name = "requests", marker = "extra == 'synthesizer-sherpa'" },
+    { name = "requests", marker = "extra == 'transcriber-sherpa'" },
     { name = "ruff", marker = "extra == 'lint'", specifier = ">=0.16.10" },
     { name = "sherpa-onnx", marker = "extra == 'synthesizer-sherpa'", specifier = ">=2.0.1" },
     { name = "sherpa-onnx", marker = "extra == 'transcriber-sherpa'", specifier = ">=2.0.1" },
@@ -1194,10 +1228,11 @@ requires-dist = [
     { name = "sphinxcontrib-apidoc", marker = "extra == 'doc'", specifier = "==0.6.0" },
     { name = "sphinxcontrib-napoleon", marker = "extra == 'doc'", specifier = "==0.7" },
     { name = "ultralytics", marker = "extra == 'detector-yolo'" },
-    { name = "watchdog", specifier = ">=6,<8" },
-    { name = "websockets" },
+    { name = "watchdog", marker = "extra == 'file-watcher'", specifier = ">=6,<8" },
+    { name = "websockets", marker = "extra == 'json-websocket'" },
+    { name = "websockets", marker = "extra == 'transcriber-kroko'" },
 ]
-provides-extras = ["audio-file", "audio-rtp", "video-rtp", "video-capture", "mic-source", "speaker-sink", "transcriber-sherpa", "synthesizer-sherpa", "transcriber-whisper", "vad-silero", "detector-yolo", "detector-yolox", "warp", "audio", "video", "all", "doc", "dev", "lint", "test", "dev-full"]
+provides-extras = ["audio-file", "audio-rtp", "video-rtp", "video-capture", "mic-source", "speaker-sink", "transcriber-sherpa", "synthesizer-sherpa", "transcriber-whisper", "vad-silero", "detector-yolo", "detector-yolox", "warp", "file-watcher", "json-websocket", "transcriber-kroko", "notifier-http", "prompter-ollama", "notifier-mongo", "audio-writer", "browser-input", "browser-output", "detection-events", "json-http", "notifier-console", "notifier-udp", "passthrough-identity", "audio", "video", "all", "doc", "dev", "lint", "test", "dev-full"]
 
 [[package]]
 name = "kiwisolver"

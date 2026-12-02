@@ -3,18 +3,18 @@
 ``JsonWebsocket``
 =================
 
-:bdg-primary:`source`
+:bdg-primary:`source` :bdg-secondary-line:`extra: json-websocket`
 
 Expose a websocket server and fetch input data from it.
 
 :Node type: ``JsonWebsocket``
 :Input: --
 :Output: ``ObjectPayload``
-:Extra: --
+:Extra: ``json-websocket``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[json-websocket]"
 
 Configuration
 -------------

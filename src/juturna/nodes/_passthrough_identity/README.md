@@ -7,7 +7,7 @@ node, useful to try out a pipeline or to simulate a slow processing step.
 - **Node type:** `PassthroughIdentity`
 - **Input:** any payload
 - **Output:** the same payload as the input
-- **Extra:** none
+- **Extra:** `passthrough-identity` (`pip install "juturna-nodes[passthrough-identity]"`)
 
 The forwarded message keeps the version, the payload, the `meta` and the
 timers of the input message, and records the wait in a `<node name>_delay`

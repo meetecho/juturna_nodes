@@ -3,18 +3,18 @@
 ``NotifierMongo``
 =================
 
-:bdg-primary:`sink`
+:bdg-primary:`sink` :bdg-secondary-line:`extra: notifier-mongo`
 
 Transmit messages to a Mongo endpoint.
 
 :Node type: ``NotifierMongo``
 :Input: ``ObjectPayload``
 :Output: --
-:Extra: --
+:Extra: ``notifier-mongo``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[notifier-mongo]"
 
 Configuration
 -------------

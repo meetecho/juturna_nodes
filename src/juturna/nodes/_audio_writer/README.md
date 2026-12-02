@@ -7,7 +7,7 @@ the node folder of the pipeline run (`<pipeline folder>/<node name>/`).
 - **Node type:** `AudioWriter`
 - **Input:** `AudioPayload`
 - **Output:** none
-- **Extra:** none
+- **Extra:** `audio-writer` (`pip install "juturna-nodes[audio-writer]"`)
 
 The file is created when the first message arrives, with the sampling rate of
 that message, and closed when the pipeline is destroyed. The WAV header is

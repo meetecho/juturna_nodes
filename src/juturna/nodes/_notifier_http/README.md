@@ -6,7 +6,7 @@ Send every received message to an HTTP endpoint, with a `POST` request.
 - **Node type:** `NotifierHTTP`
 - **Input:** `ObjectPayload`
 - **Output:** none
-- **Extra:** none
+- **Extra:** `notifier-http` (`pip install "juturna-nodes[notifier-http]"`)
 
 ## How it works
 

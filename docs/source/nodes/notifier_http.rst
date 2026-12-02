@@ -3,18 +3,18 @@
 ``NotifierHTTP``
 ================
 
-:bdg-primary:`sink`
+:bdg-primary:`sink` :bdg-secondary-line:`extra: notifier-http`
 
 Transmit message to a HTTP endpoint.
 
 :Node type: ``NotifierHTTP``
 :Input: ``ObjectPayload``
 :Output: --
-:Extra: --
+:Extra: ``notifier-http``
 
 .. code-block:: console
 
-    $ pip install juturna-nodes
+    $ pip install "juturna-nodes[notifier-http]"
 
 Configuration
 -------------

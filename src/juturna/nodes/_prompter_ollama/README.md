@@ -5,13 +5,13 @@ Send the text of each message to a model served by
 while the model writes it, so a speech synthesizer downstream can start
 speaking before the answer is complete. Every message is a new question: the
 node keeps no conversation history. It talks to the Ollama REST
-API (`POST /api/chat`) with `requests`, so it needs no extra.
+API (`POST /api/chat`) with `requests`.
 
 - **Role:** processing
 - **Node type:** `PrompterOllama`
 - **Input:** `ObjectPayload`
 - **Output:** `ObjectPayload`
-- **Extra:** none (needs a running Ollama server)
+- **Extra:** `prompter-ollama` (`pip install "juturna-nodes[prompter-ollama]"`); needs a running Ollama server
 
 Install Ollama and pull a model before starting the pipeline, for example:
 

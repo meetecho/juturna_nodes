@@ -6,6 +6,8 @@
 
 ## Node name: notifier_udp
 
+## Extra: `notifier-udp` (`pip install "juturna-nodes[notifier-udp]"`)
+
 ## License
 
 - **Code:** this node is part of juturna-nodes, MIT (its `LICENSE` file).
