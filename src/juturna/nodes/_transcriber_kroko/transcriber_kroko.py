@@ -7,8 +7,6 @@ TranscriberKroko
 Transcribe audio with a kroko-onnx server over a websocket (experimental)
 """
 
-import typing
-
 import json
 
 from websockets.sync.client import connect
@@ -16,10 +14,15 @@ from websockets.exceptions import ConnectionClosed
 
 from juturna.components import Node
 from juturna.components import Message
+from juturna.meta import JUTURNA_THREAD_JOIN_TIMEOUT
 
 from juturna.payloads import AudioPayload
 from juturna.payloads import ObjectPayload
-from juturna.payloads import Draft
+
+
+# seconds: short, so that stop() does not wait for a long connect attempt
+_CONNECT_TIMEOUT = 1.0
+_RECONNECT_DELAY = 1.0
 
 
 class TranscriberKroko(Node[AudioPayload, ObjectPayload]):
@@ -40,25 +43,45 @@ class TranscriberKroko(Node[AudioPayload, ObjectPayload]):
         self.ws_uri = ws
         self.ws = None
 
-    def configure(self):
-        """Configure the node"""
+        self._last = None
+        self._reader = None
+        self._stop_reader = self._transport.new_event()
 
     def warmup(self):
         """Warmup the node"""
         self.ws = connect(self.ws_uri)
 
-    def set_on_config(self, prop: str, value: typing.Any):
-        """Hot-swap node properties"""
-
     def start(self):
-        """Start the node"""
-        # after custom start code, invoke base node start
+        """Start the reader, then the node"""
+        self._stop_reader.clear()
+        self._reader = self._transport.spawn(
+            target=self._read, name=f'_reader_{self.name}', daemon=True
+        )
+        self._reader.start()
+
         super().start()
 
     def stop(self):
-        """Stop the node"""
-        # after custom stop code, invoke base node stop
+        """Stop the node, then close the websocket and the reader"""
         super().stop()
+
+        self._stop_reader.set()
+
+        # the reader may set self.ws to None at any time
+        ws = self.ws
+
+        if ws:
+            ws.close()
+
+        if self._reader:
+            self._reader.join(timeout=JUTURNA_THREAD_JOIN_TIMEOUT)
+
+            if self._reader.is_alive():
+                self.logger.warning('reader did not exit, leaving it behind')
+
+            self._reader = None
+
+        self.ws = None
 
     def destroy(self):
         """Destroy the node"""
@@ -69,42 +92,71 @@ class TranscriberKroko(Node[AudioPayload, ObjectPayload]):
                 self.logger.warning(f'error closing websocket: {e}')
 
     def update(self, message: Message[AudioPayload], **kwargs):
-        """Receive data from upstream, transmit data downstream"""
-        self.logger.info(f'received {message.version}')
+        """Send the audio to Kroko, the reader transmits the transcripts"""
+        self.logger.debug(f'received {message.version}')
 
-        origin = message.creator
+        # before send: the transcript can arrive before send() returns
+        self._last = message
+        ws = self.ws
 
-        self.logger.info('transcribing audio content')
+        if ws is None:
+            self.logger.debug('Kroko not connected, dropping the chunk')
 
-        samples = message.payload.audio
-
-        try:
-            self.ws.send(samples.tobytes())
-        except Exception as e:
-            self.logger.error(f'Kroko send error: {e}')
             return
 
-        while True:
+        try:
+            ws.send(message.payload.audio.tobytes())
+        except Exception as e:
+            self.logger.error(f'Kroko send error: {e}')
+
+    def _read(self):
+        while not self._stop_reader.is_set():
+            if self.ws is None:
+                try:
+                    self.ws = connect(
+                        self.ws_uri, open_timeout=_CONNECT_TIMEOUT
+                    )
+                except Exception as e:
+                    self.logger.warning(f'Kroko connect error: {e}')
+                    self._stop_reader.wait(_RECONNECT_DELAY)
+
+                    continue
+
+                self.logger.info(f'connected to {self.ws_uri}')
+
+                # stop() may have read self.ws before it was set
+                if self._stop_reader.is_set():
+                    self.ws.close()
+
+                    break
+
             try:
-                msg = self.ws.recv(timeout=0.001)
-                if not msg:
-                    return
-                result = json.loads(msg)
-                to_send = Message[ObjectPayload](
-                    creator=self.name,
-                    version=message.version,
-                    payload=Draft(ObjectPayload),
-                    timers_from=message,
-                )
-                to_send.meta['origin'] = origin
-                to_send.payload['transcript'] = result
-                self.transmit(to_send)
-                self.logger.info(f'transmit: {to_send.version}')
-            except TimeoutError:
-                return
+                for msg in self.ws:
+                    try:
+                        self._transmit(msg)
+                    except Exception as e:
+                        self.logger.error(f'Kroko transcript error: {e}')
+
+                self.logger.info('Kroko connection closed')
             except ConnectionClosed as e:
-                self.logger.error(f'Kroko connection closed: {e}')
-                return
-            except Exception as e:
-                self.logger.error(f'Kroko recv error: {e}')
-                return
+                self.logger.warning(f'Kroko connection lost: {e}')
+
+            self.ws = None
+
+    def _transmit(self, msg):
+        last = self._last
+
+        if last is None:
+            return
+
+        result = json.loads(msg)
+        to_send = Message[ObjectPayload](
+            creator=self.name,
+            version=last.version,
+            payload=ObjectPayload.from_dict({'transcript': result}),
+            timers_from=last,
+        )
+        to_send.meta['origin'] = last.creator
+
+        self.transmit(to_send)
+        self.logger.debug(f'transmit: {to_send.version}')
