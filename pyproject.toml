@@ -1,7 +1,7 @@
 [project]
 name = "juturna-nodes"
 version = "0.2.0"
-description = "Officially supported Juturna nodes"
+description = "Official nodes for Juturna: sources, AI models and destinations for real-time audio, video and data pipelines"
 authors = [
     { name = "Antonio Bevilacqua", email = "abevilacqua@meetecho.com" },
     { name = "Paolo Saviano", email = "psaviano@meetecho.com" }
